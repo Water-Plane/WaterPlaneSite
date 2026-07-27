@@ -2,8 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { supabase } from '@/lib/supabase';
-import { ArrowUpRight } from 'lucide-react';
-import TextReveal from '@/components/ui/TextReveal';
+import WorkGrid from './WorkGrid';
 
 interface CaseStudy {
   slug: string;
@@ -31,60 +30,8 @@ export default async function WorkPage() {
   const projects = await getCaseStudies();
 
   return (
-    <div className="min-h-screen bg-black text-white pt-32 pb-20 px-4">
-      <div className="container mx-auto">
-        <header className="mb-24 px-4">
-          <h1 className="text-6xl md:text-9xl font-black font-heading tracking-tighter mb-8">
-            <TextReveal>SELECTED WORK</TextReveal>
-          </h1>
-          <p className="text-xl md:text-2xl text-neutral-400 max-w-2xl font-light leading-relaxed">
-            A collection of projects where we defined digital identities, engineered growth, and built the new internet.
-          </p>
-        </header>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 px-2">
-          {projects.map((project, index) => (
-            <div
-              key={project.slug}
-              className="group relative flex flex-col gap-6"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <Link href={`/work/${project.slug}`} className="block w-full">
-                <div className="relative aspect-[4/3] md:aspect-[16/10] overflow-hidden rounded-2xl md:rounded-3xl border border-white/10 bg-neutral-900">
-                  {project.hero_image && (
-                    <Image
-                      src={project.hero_image}
-                      alt={project.title}
-                      fill
-                      className="object-cover grayscale brightness-[0.4] blur-[2px] group-hover:grayscale-0 group-hover:brightness-90 group-hover:blur-0 group-hover:scale-105 transition-all duration-700"
-                    />
-                  )}
-
-                  <div className="absolute top-6 right-6 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center shadow-lg">
-                      <ArrowUpRight size={20} />
-                    </div>
-                  </div>
-                </div>
-              </Link>
-
-              <div className="flex flex-col gap-2 px-2">
-                <div className="flex justify-between items-start">
-                  <Link href={`/work/${project.slug}`} className="group-hover:underline decoration-1 underline-offset-4 decoration-neutral-500">
-                    <h2 className="text-3xl md:text-4xl font-bold font-heading">{project.title}</h2>
-                  </Link>
-                  <span className="text-xs font-mono uppercase tracking-widest border border-white/20 rounded-full px-3 py-1 text-neutral-400 shrink-0 ml-3">
-                    {project.category}
-                  </span>
-                </div>
-                <p className="text-neutral-400 line-clamp-2 md:max-w-[90%] text-sm md:text-base">
-                  {project.content.substring(0, 150).replace(/[#*]/g, '')}...
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+    <div className="min-h-screen" style={{ backgroundColor: '#080808', color: '#f0ede6' }}>
+      <WorkGrid projects={projects} />
     </div>
   );
 }

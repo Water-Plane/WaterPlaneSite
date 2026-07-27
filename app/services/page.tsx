@@ -1,127 +1,153 @@
-"use client";
-import React from 'react';
-import { motion } from 'framer-motion';
+'use client';
 
-const services = [
-    {
-        number: "01",
-        title: "Custom Web Applications",
-        tagline: "Scalable software tailored to your business logic.",
-        details: [
-            "SaaS MVPs & Client Portals",
-            "Custom CRMs & ERP Systems",
-            "Complex E-commerce Platforms",
-            "Full-Stack MERN Architecture",
-        ]
-    },
-    {
-        number: "02",
-        title: "AI Solutions & Automation",
-        tagline: "Intelligent systems that eliminate manual work.",
-        details: [
-            "Custom Gen AI Chatbots",
-            "WhatsApp Business Bots",
-            "Autonomous Meta Ads Agents",
-            "Python Workflow Automation",
-        ]
-    },
-    {
-        number: "03",
-        title: "Internal Tools & Utilities",
-        tagline: "Custom software to supercharge your daily operations.",
-        details: [
-            "Inventory & Data Dashboards",
-            "Desktop Productivity Apps",
-            "Cross-Platform Utilities (Windows/Mac/Linux)",
-            "Custom Client Portals",
-        ]
-    },
-    {
-        number: "04",
-        title: "API & Integrations",
-        tagline: "Connecting your digital ecosystem seamlessly.",
-        details: [
-            "Custom API Development",
-            "Payment Gateways (Stripe/Razorpay)",
-            "Headless CMS Integration",
-            "Secure Data Pipelines",
-        ]
-    },
-    {
-        number: "05",
-        title: "Tech Consulting & Audits",
-        tagline: "Blueprinting your technical roadmap before you build.",
-        details: [
-            "System Architecture Design",
-            "Codebase & Speed Audits",
-            "Security Vulnerability Checks",
-            "Infrastructure Scaling",
-        ]
-    },
+import { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
+import LineReveal from '@/components/ui/LineReveal';
+import MagneticButton from '@/components/ui/MagneticButton';
+
+const SERVICES = [
+  {
+    number: '01',
+    title: 'Custom Web Applications',
+    tagline: 'Scalable software tailored to your business logic.',
+    stack: ['SaaS MVPs & Client Portals', 'Custom CRMs & ERP Systems', 'Complex E-commerce Platforms', 'Full-Stack MERN Architecture'],
+  },
+  {
+    number: '02',
+    title: 'AI Solutions & Automation',
+    tagline: 'Intelligent systems that eliminate manual work.',
+    stack: ['Custom Gen AI Chatbots', 'WhatsApp Business Bots', 'Autonomous Meta Ads Agents', 'Python Workflow Automation'],
+  },
+  {
+    number: '03',
+    title: 'Internal Tools & Utilities',
+    tagline: 'Custom software to supercharge daily operations.',
+    stack: ['Inventory & Data Dashboards', 'Desktop Productivity Apps', 'Cross-Platform Utilities', 'Custom Client Portals'],
+  },
+  {
+    number: '04',
+    title: 'API & Integrations',
+    tagline: 'Connecting your digital ecosystem seamlessly.',
+    stack: ['Custom API Development', 'Payment Gateways (Stripe/Razorpay)', 'Headless CMS Integration', 'Secure Data Pipelines'],
+  },
+  {
+    number: '05',
+    title: 'Tech Consulting & Audits',
+    tagline: 'Blueprinting your technical roadmap before you build.',
+    stack: ['System Architecture Design', 'Codebase & Speed Audits', 'Security Vulnerability Checks', 'Infrastructure Scaling'],
+  },
 ];
 
-export default function ServicesPage() {
-    return (
-        <div className="min-h-screen bg-black text-white pt-32 pb-24 px-4">
-            <div className="container mx-auto max-w-5xl">
-                <header className="mb-24 text-center">
-                    <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="text-6xl md:text-9xl font-black font-heading mb-6 tracking-tighter"
-                    >
-                        OUR SERVICES
-                    </motion.h1>
-                    <p className="text-xl text-neutral-400">Engineered solutions. Scalable infrastructure.</p>
-                </header>
+function ServiceSection({ service, index }: { service: typeof SERVICES[0]; index: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: '-10% 0px' });
+  const isEven = index % 2 === 0;
 
-                <div className="flex flex-col gap-6">
-                    {services.map((service, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, y: 40 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: "-80px" }}
-                            transition={{ duration: 0.5, delay: index * 0.05 }}
-                            className="sticky top-24 bg-neutral-950 border border-neutral-800 rounded-3xl p-8 md:p-12 hover:border-neutral-600 transition-colors"
-                        >
-                            <div className="flex flex-col md:flex-row justify-between md:items-start gap-8">
-                                <div className="flex-1">
-                                    <span className="inline-block px-3 py-1 bg-white text-black text-xs font-bold rounded-full mb-4 font-mono">
-                                        {service.number}
-                                    </span>
-                                    <h2 className="text-3xl md:text-4xl font-bold font-heading mb-2">{service.title}</h2>
-                                    <p className="text-lg text-neutral-400 mb-8">{service.tagline}</p>
+  return (
+    <div
+      ref={ref}
+      className="border-b"
+      style={{ borderColor: 'rgba(240,237,230,0.1)', minHeight: '60vh' }}
+    >
+      <div className={`px-8 py-20 flex flex-col ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} gap-12 md:gap-20 items-start`}>
+        {/* Number */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.6 }}
+          className="flex-shrink-0 font-heading text-[#f0ede6]/10"
+          style={{ fontSize: 'clamp(4rem, 8vw, 10rem)', lineHeight: 1, fontWeight: 700 }}
+        >
+          {service.number}
+        </motion.div>
 
-                                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                        {service.details.map((detail, i) => (
-                                            <li key={i} className="flex items-center gap-3 text-neutral-300 text-sm">
-                                                <div className="w-1 h-1 bg-neutral-500 rounded-full flex-shrink-0" />
-                                                {detail}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
+        {/* Content */}
+        <div className="flex-1">
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="font-heading text-[#f0ede6] mb-4"
+            style={{ fontSize: 'clamp(1.5rem, 3vw, 3.5rem)', lineHeight: 1.1 }}
+          >
+            {service.title}
+          </motion.h2>
 
-                                <div className="flex-shrink-0">
-                                    <a
-                                        href="https://cal.com/waterplane"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black rounded-full font-medium text-sm hover:scale-105 transition-transform"
-                                    >
-                                        Let&apos;s Talk
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                            <path d="M7 17L17 7" />
-                                            <path d="M7 7h10v10" />
-                                        </svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </motion.div>
-                    ))}
-                </div>
-            </div>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ delay: 0.2, duration: 0.6 }}
+            className="text-[#f0ede6]/60 mb-10 text-base leading-relaxed"
+          >
+            {service.tagline}
+          </motion.p>
+
+          <motion.ul
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="space-y-3 mb-10"
+          >
+            {service.stack.map((item, i) => (
+              <li key={i} className="flex items-center gap-3 text-[#f0ede6]/60 text-sm">
+                <span className="w-1 h-1 rounded-full bg-[#f0ede6]/40 flex-shrink-0" />
+                {item}
+              </li>
+            ))}
+          </motion.ul>
+
+          <MagneticButton>
+            <a
+              href="https://cal.com/waterplane"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="BOOK"
+              className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#f0ede6] border-b border-[#f0ede6]/40 pb-1 hover:border-[#f0ede6] transition-colors"
+            >
+              Learn More →
+            </a>
+          </MagneticButton>
         </div>
-    );
+      </div>
+    </div>
+  );
+}
+
+export default function ServicesPage() {
+  const heroRef = useRef<HTMLDivElement>(null);
+  const heroInView = useInView(heroRef, { once: true });
+
+  return (
+    <div className="min-h-screen" style={{ backgroundColor: '#080808', color: '#f0ede6' }}>
+
+      {/* Hero */}
+      <section className="py-40 px-8 border-b" ref={heroRef} style={{ borderColor: 'rgba(240,237,230,0.1)' }}>
+        <motion.h1
+          initial={{ opacity: 0, y: 40 }}
+          animate={heroInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="font-heading leading-[0.9] tracking-[-0.02em] mb-8"
+          style={{ fontSize: 'clamp(3.5rem, 8vw, 10rem)' }}
+        >
+          ENGINEERED /<br />SOLUTIONS.
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={heroInView ? { opacity: 1 } : {}}
+          transition={{ delay: 0.4, duration: 0.7 }}
+          className="text-[#f0ede6]/60 text-base max-w-md leading-relaxed"
+        >
+          Scalable infrastructure for the new internet.
+        </motion.p>
+        <div className="mt-12 text-[#f0ede6]/20">
+          <LineReveal delay={0.6} />
+        </div>
+      </section>
+
+      {/* Services */}
+      {SERVICES.map((s, i) => (
+        <ServiceSection key={s.number} service={s} index={i} />
+      ))}
+    </div>
+  );
 }

@@ -1,62 +1,107 @@
-"use client";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import Image from "next/image";
-import Link from "next/link";
+'use client';
+
+import { useRef } from 'react';
+import { motion, useScroll, useTransform, useInView } from 'framer-motion';
+import Image from 'next/image';
+import Link from 'next/link';
+import LineReveal from '@/components/ui/LineReveal';
 
 interface Project {
-    slug: string;
-    title: string;
-    category: string;
-    hero_image: string;
+  slug: string;
+  title: string;
+  category: string;
+  hero_image: string;
 }
 
 export default function CaseStudies({ projects }: { projects: Project[] }) {
-    const targetRef = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: targetRef,
-    });
+  const targetRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const headerInView = useInView(headerRef, { once: true });
 
-    const x = useTransform(scrollYProgress, [0, 1], ["1%", "-65%"]);
+  const { scrollYProgress } = useScroll({ target: targetRef });
+  const x = useTransform(scrollYProgress, [0, 1], ['1%', '-65%']);
 
-    return (
-        <section ref={targetRef} className="relative h-[300vh] bg-black text-white">
-            <div className="sticky top-0 flex h-screen items-center overflow-hidden">
-                <div className="absolute top-12 left-12 z-10">
-                    <h2 className="text-4xl md:text-6xl font-bold font-heading">Real Results.<br />Real Growth.</h2>
-                </div>
+  return (
+    <section ref={targetRef} className="relative h-[300vh]" style={{ backgroundColor: '#080808' }}>
+      <div className="sticky top-0 flex h-screen items-center overflow-hidden">
+        {/* Header */}
+        <div ref={headerRef} className="absolute top-10 left-8 z-10">
+          <div className="flex items-end gap-4 mb-3">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              animate={headerInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className="font-heading text-[#f0ede6] tracking-tight"
+              style={{ fontSize: 'clamp(2.5rem, 5vw, 5rem)', lineHeight: 1 }}
+            >
+              SELECTED /<br />WORK
+            </motion.h2>
+            <motion.span
+              initial={{ opacity: 0 }}
+              animate={headerInView ? { opacity: 1 } : {}}
+              transition={{ delay: 0.3, duration: 0.6 }}
+              className="text-[#f0ede6]/30 text-sm mb-1"
+            >
+              ({String(projects.length).padStart(2, '0')})
+            </motion.span>
+          </div>
+          <div className="w-48 text-[#f0ede6]/20">
+            <LineReveal delay={0.4} />
+          </div>
+        </div>
 
-                <motion.div style={{ x }} className="flex gap-12 px-12 pt-32">
-                    {projects.map((project, i) => (
-                        <div key={i} className="group relative h-[60vh] w-[85vw] md:w-[60vw] lg:w-[40vw] flex-shrink-0 overflow-hidden rounded-3xl bg-neutral-900 border border-neutral-800">
-                            <Link href={`/work/${project.slug}`} className="block h-full w-full">
-                                <div className="absolute inset-0 scale-110 group-hover:scale-100 transition-transform duration-700">
-                                    <Image
-                                        src={project.hero_image}
-                                        alt={project.title}
-                                        fill
-                                        className="object-cover grayscale brightness-[0.4] blur-[2px] group-hover:grayscale-0 group-hover:brightness-90 group-hover:blur-0 transition-all duration-700"
-                                    />
-                                </div>
-                                <div className="absolute bottom-0 left-0 p-8 w-full bg-gradient-to-t from-black/90 to-transparent flex flex-col items-start gap-4">
-                                    <div>
-                                        <span className="text-sm font-medium text-neutral-400 uppercase tracking-widest mb-2 block">{project.category}</span>
-                                        <h3 className="text-3xl font-bold font-heading">{project.title}</h3>
-                                    </div>
+        {/* Horizontal scroll cards */}
+        <motion.div style={{ x }} className="flex gap-8 px-8 pt-40">
+          {projects.map((project, i) => (
+            <Link
+              key={i}
+              href={`/work/${project.slug}`}
+              data-cursor="VIEW"
+              className="group relative flex-shrink-0 overflow-hidden"
+              style={{ width: '60vw', aspectRatio: '16/9' }}
+            >
+              {/* Top line draw on hover */}
+              <div className="absolute top-0 left-0 right-0 h-px z-10 overflow-hidden">
+                <motion.div
+                  className="h-full bg-[#f0ede6]"
+                  initial={{ scaleX: 0, originX: 0 }}
+                  whileHover={{ scaleX: 1 }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                />
+              </div>
 
-                                    <div className="px-6 py-3 bg-white text-black rounded-full font-medium text-sm hover:scale-105 transition-transform flex items-center gap-2">
-                                        Read Case Study
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                            <path d="M7 17L17 7" />
-                                            <path d="M7 7h10v10" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </Link>
-                        </div>
-                    ))}
+              {/* Image */}
+              <div className="absolute inset-0">
+                <Image
+                  src={project.hero_image}
+                  alt={project.title}
+                  fill
+                  className="object-cover grayscale group-hover:grayscale-0 brightness-50 group-hover:brightness-70 transition-all duration-700 group-hover:scale-105"
+                />
+              </div>
+
+              {/* Overlay content */}
+              <div className="absolute inset-0 flex flex-col justify-end p-8 bg-gradient-to-t from-black/80 to-transparent">
+                <motion.div
+                  initial={{ y: 20, opacity: 0 }}
+                  whileHover={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <span className="block text-[10px] uppercase tracking-[0.25em] text-[#f0ede6]/60 mb-2">
+                    {project.category}
+                  </span>
                 </motion.div>
-            </div>
-        </section>
-    );
+                <h3
+                  className="font-heading text-[#f0ede6] leading-tight"
+                  style={{ fontSize: 'clamp(1.5rem, 3vw, 3rem)' }}
+                >
+                  {project.title}
+                </h3>
+              </div>
+            </Link>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
 }

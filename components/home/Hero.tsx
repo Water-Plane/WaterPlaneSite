@@ -1,114 +1,157 @@
-"use client";
-import React from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { TextScramble } from '@/components/ui/text-scramble';
-import { Waves } from '@/components/ui/wave-background';
-import { ArrowDownRight } from 'lucide-react';
-import Image from 'next/image';
+'use client';
+
+import { useEffect } from 'react';
+import { motion, useAnimation } from 'framer-motion';
+import LineReveal from '@/components/ui/LineReveal';
+import MagneticButton from '@/components/ui/MagneticButton';
+
+const HEADLINE = ['DIGITAL', 'GROWTH FOR', 'THE NEW', 'INTERNET'];
+
+const maskVariants = {
+  hidden: { clipPath: 'inset(100% 0 0 0)' },
+  visible: (i: number) => ({
+    clipPath: 'inset(0% 0 0 0)',
+    transition: {
+      duration: 0.9,
+      delay: 0.4 + i * 0.12,
+      ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
+    },
+  }),
+};
 
 export default function Hero() {
-    const { scrollY } = useScroll();
-    const bgOpacity = useTransform(scrollY, [0, 400], [1, 0]);
+  const controls = useAnimation();
 
-    return (
-        <section className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-black text-white px-4">
+  useEffect(() => {
+    controls.start('visible');
+  }, [controls]);
 
-            {/* Wave background */}
-            <motion.div
-                className="absolute inset-0 z-0"
-                style={{ opacity: bgOpacity }}
-            >
-                <Waves
-                    strokeColor="rgba(255,255,255,0.12)"
-                    backgroundColor="#000000"
-                />
-            </motion.div>
+  return (
+    <section
+      className="relative min-h-screen overflow-hidden flex flex-col"
+      style={{ backgroundColor: '#080808' }}
+    >
+      {/* Slowly zooming background layer */}
+      <motion.div
+        className="absolute inset-0"
+        initial={{ scale: 1.1 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 8, ease: 'easeOut' }}
+        style={{ backgroundColor: '#080808' }}
+      />
 
-            {/* Radial vignette so text stays readable at edges */}
-            <div
-                className="absolute inset-0 z-[1] pointer-events-none"
-                style={{
-                    background: 'radial-gradient(ellipse 80% 60% at 50% 50%, transparent 30%, rgba(0,0,0,0.6) 100%)',
-                }}
-            />
+      {/* Thin SVG line that draws on load */}
+      <div className="absolute top-[120px] left-0 right-0 px-8">
+        <svg width="100%" height="1" overflow="visible">
+          <motion.line
+            x1="0" y1="0" x2="100%" y2="0"
+            stroke="rgba(240,237,230,0.12)"
+            strokeWidth="1"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 1.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
+          />
+        </svg>
+      </div>
 
-            {/* Main Content */}
-            <div className="container mx-auto flex flex-col items-center text-center z-10 w-full">
+      {/* Top meta row */}
+      <div className="relative z-10 px-8 pt-36 flex justify-between items-start">
+        <motion.span
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+          className="text-[10px] uppercase tracking-[0.25em] text-[#f0ede6]/50"
+        >
+          Digital Growth Agency
+        </motion.span>
+        <motion.span
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3, duration: 0.6 }}
+          className="text-[10px] uppercase tracking-[0.25em] text-[#f0ede6]/50"
+        >
+          Lucknow, IN — Est. 2024
+        </motion.span>
+      </div>
 
-                {/* Logo */}
+      {/* Line below meta */}
+      <div className="relative z-10 px-8 mt-4 text-[#f0ede6]/20">
+        <LineReveal delay={0.5} />
+      </div>
+
+      {/* Main content */}
+      <div className="relative z-10 flex-1 px-8 pt-16 pb-24 flex flex-col md:flex-row items-end justify-between gap-16">
+        {/* Headline */}
+        <div className="flex-1">
+          <h1
+            className="font-heading text-[#f0ede6] leading-[0.9] tracking-[-0.02em]"
+            style={{ fontSize: 'clamp(4rem, 10vw, 12rem)' }}
+          >
+            {HEADLINE.map((line, i) => (
+              <div key={i} style={{ overflow: 'hidden' }}>
                 <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                    className="mb-10 relative w-[72vw] h-[22vw] md:w-[860px] md:h-[180px]"
+                  custom={i}
+                  variants={maskVariants}
+                  initial="hidden"
+                  animate={controls}
                 >
-                    <Image
-                        src="/logos/waterplane-white_text_blackBG.svg"
-                        alt="WaterPlane"
-                        fill
-                        className="object-contain"
-                        priority
-                    />
+                  {line}
                 </motion.div>
+              </div>
+            ))}
+          </h1>
+        </div>
 
-                {/* Main heading */}
-                <h1 className="leading-none font-black font-heading mb-6 flex flex-col items-center gap-4">
-                    <TextScramble
-                        text="DIGITAL GROWTH"
-                        textClassName="text-[11vw] md:text-[7vw] font-black font-heading leading-none tracking-[0.08em] text-white"
-                    />
-                    <TextScramble
-                        text="FOR THE NEW INTERNET"
-                        textClassName="text-[7vw] md:text-[4.5vw] font-black font-heading leading-none tracking-[0.1em] text-white/90"
-                    />
-                </h1>
+        {/* Right column */}
+        <div className="md:w-[35%] flex flex-col gap-10 pb-4">
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.0, duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
+            className="text-[#f0ede6]/60 text-base leading-relaxed max-w-xs"
+          >
+            Strategy, high-fidelity content, and AI-driven growth for ambitious brands.
+          </motion.p>
 
-                <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.6, duration: 0.8 }}
-                    className="text-base md:text-lg font-medium text-white/60 max-w-md text-center mt-2 leading-relaxed"
-                >
-                    Strategy, high-fidelity content, and AI-driven growth
-                    for ambitious brands.
-                </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
+          >
+            <MagneticButton>
+              <a
+                href="https://cal.com/waterplane"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="BOOK"
+                className="inline-flex items-center gap-3 px-8 py-4 bg-[#f0ede6] text-[#080808] text-sm uppercase tracking-[0.2em] font-medium hover:bg-white transition-colors"
+              >
+                Schedule a Call →
+              </a>
+            </MagneticButton>
+          </motion.div>
+        </div>
+      </div>
 
-                {/* CTAs */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.9, duration: 0.8 }}
-                    className="mt-10 flex flex-wrap gap-4 justify-center"
-                >
-                    <a href="/services">
-                        <button className="flex items-center gap-2 px-8 py-3 rounded-full border border-white/30 text-white text-sm font-mono tracking-widest uppercase hover:bg-white/10 transition-colors">
-                            See What We Do <ArrowDownRight size={16} />
-                        </button>
-                    </a>
-                    <a href="/work">
-                        <button className="flex items-center gap-2 px-8 py-3 rounded-full border border-white/15 text-white/60 text-sm font-mono tracking-widest uppercase hover:border-white/30 hover:text-white transition-colors">
-                            Our Work
-                        </button>
-                    </a>
-                </motion.div>
-            </div>
-
-            {/* Scroll indicator */}
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.2, duration: 1 }}
-                className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/40"
-            >
-                <span className="text-xs font-mono uppercase tracking-widest">Scroll</span>
-                <div className="w-[1px] h-12 bg-white/20 overflow-hidden">
-                    <motion.div
-                        className="w-full h-1/2 bg-white"
-                        animate={{ y: ["-100%", "200%"] }}
-                        transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
-                    />
-                </div>
-            </motion.div>
-        </section>
-    );
+      {/* Bottom strip */}
+      <div className="relative z-10 px-8 pb-10 flex justify-between items-end">
+        <motion.span
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.4, duration: 0.6 }}
+          className="text-[10px] uppercase tracking-[0.25em] text-[#f0ede6]/40"
+        >
+          ↓ Scroll
+        </motion.span>
+        <motion.span
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.4, duration: 0.6 }}
+          className="text-[10px] uppercase tracking-[0.25em] text-[#f0ede6]/40"
+        >
+          waterplane.in
+        </motion.span>
+      </div>
+    </section>
+  );
 }

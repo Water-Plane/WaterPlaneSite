@@ -1,98 +1,85 @@
-"use client";
-import React from 'react';
-import { motion } from 'framer-motion';
-import Image from 'next/image';
-import { cn } from '@/lib/utils';
-import TextReveal from '@/components/ui/TextReveal';
+'use client';
 
-// Assets
-import SocialImg from '../../assets/HomePageHeroContent/socialAndContentCommand.png';
-import WebImg from '../../assets/HomePageHeroContent/WebDigial.png';
-import AiImg from '../../assets/HomePageHeroContent/Ai&GrowthEngine.png';
+import { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
+import LineReveal from '@/components/ui/LineReveal';
 
-const ServiceCard = ({
-    title,
-    description,
-    image,
-    className,
-    delay = 0,
-    isTall = false
-}: {
-    title: string;
-    description: string;
-    image: any;
-    className?: string;
-    delay?: number;
-    isTall?: boolean;
-}) => (
+const SERVICES = [
+  { num: '01', name: 'Custom Web Applications' },
+  { num: '02', name: 'AI Solutions & Automation' },
+  { num: '03', name: 'Internal Tools & Utilities' },
+  { num: '04', name: 'API & Integrations' },
+  { num: '05', name: 'Tech Consulting & Audits' },
+];
+
+function ServiceRow({ service, index }: { service: typeof SERVICES[0]; index: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: '-10% 0px' });
+
+  return (
     <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ margin: "-100px", once: true }}
-        transition={{ delay, duration: 0.8, ease: "easeOut" }}
-        className={cn("group relative rounded-3xl bg-neutral-100 dark:bg-neutral-900 overflow-hidden border border-transparent hover:border-neutral-200 dark:hover:border-neutral-800 transition-colors flex flex-col", className)}
+      ref={ref}
+      initial={{ opacity: 0, y: 20 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+      className="group"
     >
-        {/* Hover Highlight */}
-        <div className="absolute inset-0 bg-white/0 group-hover:bg-white/5 transition-colors duration-500 z-10 pointer-events-none" />
+      <div
+        className="flex items-center gap-8 py-8 border-b cursor-pointer"
+        style={{ borderColor: 'rgba(240,237,230,0.1)' }}
+      >
+        <span
+          className="text-[11px] font-mono tracking-[0.2em] text-[#f0ede6]/30 w-8 flex-shrink-0"
+        >
+          {service.num}
+        </span>
 
-        {/* Image Container */}
-        <div className={cn(
-            "relative w-full overflow-hidden z-0",
-            // For tall cards, we let the image take up available space but ensure text has room.
-            // We use aspect-ratio or fixed heights to ensure consistency.
-            isTall ? "flex-1 min-h-[300px]" : "h-56 md:h-64"
-        )}>
-            <Image
-                src={image}
-                alt={title}
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
-                sizes="(max-width: 768px) 100vw, 50vw"
-            />
-        </div>
+        <motion.span
+          className="flex-1 font-heading text-[#f0ede6] text-2xl md:text-3xl tracking-tight"
+          style={{ fontSize: 'clamp(1.25rem, 2.5vw, 2rem)' }}
+          whileHover={{ x: 12 }}
+          transition={{ type: 'spring', damping: 20, stiffness: 300 }}
+        >
+          {service.name}
+        </motion.span>
 
-        {/* Text Content */}
-        <div className="relative z-20 p-6 md:p-8 pt-6 bg-neutral-100 dark:bg-neutral-900 border-t border-transparent group-hover:border-neutral-200 dark:group-hover:border-neutral-800 transition-colors">
-            <h3 className="text-2xl font-bold mb-3 font-heading">{title}</h3>
-            <p className="text-neutral-500 dark:text-neutral-400 font-medium leading-relaxed text-sm md:text-base">{description}</p>
-        </div>
+        <motion.span
+          className="text-[#f0ede6]/30 text-xl group-hover:text-[#f0ede6] transition-colors"
+          whileHover={{ x: 6 }}
+          transition={{ type: 'spring', damping: 20, stiffness: 300 }}
+        >
+          →
+        </motion.span>
+      </div>
     </motion.div>
-);
+  );
+}
 
 export default function Services() {
-    return (
-        <section className="py-24 px-4 container mx-auto" id="services">
-            <div className="mb-16">
-                <h2 className="text-4xl md:text-6xl font-bold font-heading mb-6">
-                    <TextReveal>WE BUILD</TextReveal><br />
-                    <TextReveal delay={0.1}>DIGITAL ECOSYSTEMS.</TextReveal>
-                </h2>
-            </div>
+  const headingRef = useRef<HTMLDivElement>(null);
+  const headingInView = useInView(headingRef, { once: true });
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 h-auto">
-                <ServiceCard
-                    title="Social & Content Command"
-                    description="Complete social media management & studio-grade production."
-                    image={SocialImg}
-                    className="md:col-span-1 bg-gradient-to-br from-neutral-100 to-white dark:from-neutral-900 dark:to-black h-full"
-                    delay={0.1}
-                    isTall={true}
-                />
-                <div className="md:col-span-2 grid grid-rows-2 gap-6">
-                    <ServiceCard
-                        title="Web & Digital Presence"
-                        description="Full-stack dev, CMS, & 24/7 maintenance. High-performance websites built with Next.js."
-                        image={WebImg}
-                        delay={0.2}
-                    />
-                    <ServiceCard
-                        title="AI & Growth Engine"
-                        description="Next-gen content (Sora/Veo) & data-driven SEO. Leveraging AI to scale your brand faster."
-                        image={AiImg}
-                        delay={0.3}
-                    />
-                </div>
-            </div>
-        </section>
-    );
+  return (
+    <section className="py-32 px-8" style={{ backgroundColor: '#080808' }}>
+      {/* Header */}
+      <div ref={headingRef} className="mb-12">
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={headingInView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.6 }}
+          className="text-[10px] uppercase tracking-[0.3em] text-[#f0ede6]/40 mb-4"
+        >
+          Our Services / 05
+        </motion.p>
+        <LineReveal />
+      </div>
+
+      {/* Service rows */}
+      {/* Top border */}
+      <div style={{ height: 1, backgroundColor: 'rgba(240,237,230,0.1)' }} />
+      {SERVICES.map((s, i) => (
+        <ServiceRow key={s.num} service={s} index={i} />
+      ))}
+    </section>
+  );
 }

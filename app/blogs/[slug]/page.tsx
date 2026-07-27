@@ -35,10 +35,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return { title: "Not Found" };
-  return {
-    title: post.title,
-    description: post.excerpt,
-  };
+  return { title: post.title, description: post.excerpt };
 }
 
 export const revalidate = 60;
@@ -53,58 +50,70 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   return (
-    <div className="min-h-screen bg-black text-white pt-32 pb-24 px-4">
-      <article className="container mx-auto max-w-3xl">
-        {/* Hero image */}
-        {post.cover_image && (
-          <div className="relative w-full aspect-video rounded-2xl overflow-hidden mb-12 border border-neutral-800">
-            <Image
-              src={post.cover_image}
-              alt={post.title}
-              fill
-              className="object-cover"
-              priority
-            />
-          </div>
-        )}
+    <div className="min-h-screen" style={{ backgroundColor: '#080808', color: '#f0ede6' }}>
 
-        {/* Meta */}
-        <div className="flex flex-wrap gap-2 mb-6">
+      {/* Cover image hero */}
+      {post.cover_image && (
+        <div className="relative w-full" style={{ maxHeight: '60vh', height: '60vh' }}>
+          <Image
+            src={post.cover_image}
+            alt={post.title}
+            fill
+            className="object-cover"
+            priority
+            style={{ opacity: 0.5 }}
+          />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, #080808 10%, transparent 60%)' }} />
+
+          {/* Title overlaid */}
+          <div className="absolute bottom-0 left-0 right-0 px-8 pb-10">
+            <h1
+              className="font-heading leading-tight tracking-[-0.02em] text-[#f0ede6]"
+              style={{ fontSize: 'clamp(2rem, 5vw, 6rem)' }}
+            >
+              {post.title}
+            </h1>
+          </div>
+        </div>
+      )}
+
+      <article className="px-8 py-16 max-w-2xl mx-auto">
+        {/* Tags */}
+        <div className="flex flex-wrap gap-3 mb-6">
           {(post.tags ?? []).map((tag) => (
             <span
               key={tag}
-              className="text-xs font-mono text-neutral-500 border border-neutral-700 px-2 py-0.5 rounded-full"
+              className="text-[9px] uppercase tracking-[0.25em] text-[#f0ede6]/40 border border-[#f0ede6]/15 px-3 py-1"
             >
               {tag}
             </span>
           ))}
         </div>
 
-        <h1 className="text-4xl md:text-6xl font-black font-heading leading-tight mb-6">
-          {post.title}
-        </h1>
-
-        <div className="flex items-center gap-4 mb-12 pb-8 border-b border-neutral-800">
-          <span className="text-sm font-mono text-neutral-400">{post.author}</span>
-          <span className="text-neutral-700">·</span>
-          <span className="text-sm font-mono text-neutral-500">{post.published_at}</span>
+        {/* Author + date */}
+        <div className="flex items-center gap-6 mb-12 pb-8 border-b" style={{ borderColor: 'rgba(240,237,230,0.1)' }}>
+          <span className="text-[11px] uppercase tracking-[0.2em] text-[#f0ede6]/50">{post.author}</span>
+          <span className="text-[#f0ede6]/20">·</span>
+          <span className="text-[11px] uppercase tracking-[0.2em] text-[#f0ede6]/40">{post.published_at}</span>
         </div>
 
+        {/* Content */}
         <div className="prose prose-invert prose-lg max-w-none
-            prose-headings:font-heading prose-headings:font-bold
+            prose-headings:font-heading prose-headings:text-[#f0ede6]
             prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl
-            prose-p:text-neutral-300 prose-p:leading-relaxed
-            prose-strong:text-white
-            prose-blockquote:border-l-4 prose-blockquote:border-neutral-600 prose-blockquote:text-neutral-400 prose-blockquote:not-italic
-            prose-li:text-neutral-300
-            prose-a:text-white prose-a:underline">
+            prose-p:text-[#f0ede6]/70 prose-p:leading-relaxed
+            prose-strong:text-[#f0ede6]
+            prose-blockquote:border-l-4 prose-blockquote:border-[#f0ede6]/30 prose-blockquote:text-[#f0ede6]/60 prose-blockquote:not-italic
+            prose-li:text-[#f0ede6]/70
+            prose-a:text-[#f0ede6] prose-a:underline">
           <ReactMarkdown>{post.content}</ReactMarkdown>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-neutral-800">
+        {/* Back link */}
+        <div className="mt-20 pt-8 border-t" style={{ borderColor: 'rgba(240,237,230,0.1)' }}>
           <a
             href="/blogs"
-            className="text-sm font-mono text-neutral-500 hover:text-white transition-colors uppercase tracking-widest"
+            className="text-[11px] font-mono text-[#f0ede6]/40 hover:text-[#f0ede6] transition-colors uppercase tracking-[0.2em]"
           >
             ← Back to Insights
           </a>
