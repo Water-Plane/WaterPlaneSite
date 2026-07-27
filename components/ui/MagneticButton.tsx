@@ -1,48 +1,47 @@
-"use client";
+'use client';
 
-import { motion } from "framer-motion";
-import { useRef, useState } from "react";
-import { cn } from "@/lib/utils";
+import React, { useRef } from 'react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 
-interface MagneticButtonProps extends React.HTMLAttributes<HTMLButtonElement> {
-    children: React.ReactNode;
+interface MagneticButtonProps {
+  children: React.ReactNode;
+  className?: string;
+  strength?: number;
+  as?: 'div' | 'span';
 }
 
-export default function MagneticButton({
-    children,
-    className,
-    ...props
-}: MagneticButtonProps) {
-    const ref = useRef<HTMLButtonElement>(null);
-    const [position, setPosition] = useState({ x: 0, y: 0 });
+export default function MagneticButton({ children, className = '', strength = 0.3, as: Tag = 'div' }: MagneticButtonProps) {
+  const ref = useRef<HTMLDivElement>(null);
 
-    const handleMouse = (e: React.MouseEvent<HTMLButtonElement>) => {
-        const { clientX, clientY } = e;
-        const { height, width, left, top } = ref.current!.getBoundingClientRect();
-        const middleX = clientX - (left + width / 2);
-        const middleY = clientY - (top + height / 2);
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
 
-        setPosition({ x: middleX * 0.1, y: middleY * 0.1 });
-    };
+  const x = useSpring(rawX, { damping: 15, stiffness: 200 });
+  const y = useSpring(rawY, { damping: 15, stiffness: 200 });
 
-    const reset = () => {
-        setPosition({ x: 0, y: 0 });
-    };
+  const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    rawX.set((e.clientX - cx) * strength);
+    rawY.set((e.clientY - cy) * strength);
+  };
 
-    return (
-        <motion.button
-            ref={ref}
-            onMouseMove={handleMouse}
-            onMouseLeave={reset}
-            animate={{ x: position.x, y: position.y }}
-            transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
-            className={cn(
-                "relative rounded-full px-6 py-3 font-medium uppercase transition-colors",
-                className
-            )}
-            {...props as any}
-        >
-            {children}
-        </motion.button>
-    );
+  const onMouseLeave = () => {
+    rawX.set(0);
+    rawY.set(0);
+  };
+
+  return (
+    <motion.div
+      ref={ref}
+      style={{ x, y, display: 'inline-block' }}
+      onMouseMove={onMouseMove}
+      onMouseLeave={onMouseLeave}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
 }

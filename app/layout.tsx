@@ -7,8 +7,8 @@ import NavBar from "@/components/layout/NavBar";
 import Footer from "@/components/layout/Footer";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { cn } from "@/lib/utils";
-
-import { PixelCursorTrail } from "@/components/ui/pixel-trail";
+import CustomCursor from "@/components/ui/CustomCursor";
+import CursorTrail from "@/components/ui/CursorTrail";
 import ImageProtection from "@/components/utils/ImageProtection";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -25,19 +25,13 @@ export const metadata: Metadata = {
     template: '%s | WaterPlane',
   },
   description: "Helping ambitious brands and creators move from offline to online. Premier digital agency for web development, AI content, and strategic growth.",
-  keywords: ["WaterPlane", "Digital Agency Lucknow", "Web Development", "AI Content", "Strategic Growth", "Web Develoment services in Lucknow", " How to grow business"],
+  keywords: ["WaterPlane", "Digital Agency Lucknow", "Web Development", "AI Content", "Strategic Growth"],
   openGraph: {
     title: 'WaterPlane | Digital Growth Partner',
     description: "Helping ambitious brands and creators move from offline to online. Premier digital agency for web development, AI content, and strategic growth.",
     url: 'https://waterplane.in',
     siteName: 'WaterPlane',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-      },
-    ],
+    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
     locale: 'en_US',
     type: 'website',
   },
@@ -50,8 +44,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={cn(inter.variable, clash.variable, "bg-black text-white antialiased font-sans")}>
-        <PixelCursorTrail />
+      <body className={cn(inter.variable, clash.variable, "bg-site text-cream antialiased font-sans cursor-none")}>
+        <CustomCursor />
+        <CursorTrail />
         <ImageProtection />
         <SmoothScroll>
           <NavBar />
@@ -73,11 +68,6 @@ export default function RootLayout({
                 "https://www.linkedin.com/company/waterplane",
                 "https://www.instagram.com/waterplane.in"
               ],
-              contactPoint: {
-                "@type": "ContactPoint",
-                telephone: "",
-                contactType: "customer service"
-              }
             })
           }}
         />

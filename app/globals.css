@@ -2,146 +2,100 @@
 @tailwind components;
 @tailwind utilities;
 
-@keyframes bounce-x {
-  0%, 100% { transform: translateX(-4px); }
-  50%       { transform: translateX(0px); }
+/* ─── Color System ─────────────────────────────────────── */
+:root {
+  --bg:      #080808;
+  --cream:   #f0ede6;
+  --white:   #ffffff;
+  --line:    rgba(240, 237, 230, 0.1);
+
+  /* shadcn compat */
+  --background: 0 0% 3%;
+  --foreground: 40 20% 92%;
+  --card: 0 0% 5%;
+  --card-foreground: 40 20% 92%;
+  --popover: 0 0% 4%;
+  --popover-foreground: 40 20% 92%;
+  --primary: 40 20% 92%;
+  --primary-foreground: 0 0% 3%;
+  --secondary: 0 0% 10%;
+  --secondary-foreground: 40 20% 92%;
+  --muted: 0 0% 12%;
+  --muted-foreground: 0 0% 50%;
+  --accent: 0 0% 12%;
+  --accent-foreground: 40 20% 92%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 40 20% 92%;
+  --border: 0 0% 15%;
+  --input: 0 0% 15%;
+  --ring: 40 20% 92%;
+  --radius: 0.5rem;
 }
 
-@keyframes glow {
-  0%, 100% {
-    opacity: 0.6;
-    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.3));
-  }
-  50% {
-    opacity: 1;
-    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
-  }
+/* ─── Grain texture overlay ─────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9999;
 }
 
-@keyframes float-up {
-  0% {
-    opacity: 0;
-    transform: translateY(6px);
-    filter: blur(2px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
+/* ─── Cursor none ───────────────────────────────────────── */
+*, *::before, *::after {
+  cursor: none !important;
 }
 
-.lighting-button {
-  animation: bounce-x 1.5s ease-in-out infinite;
+/* ─── Custom scrollbar ───────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 2px;
 }
-.lighting-button:hover {
-  animation: none;
-  transform: translateX(0);
+::-webkit-scrollbar-track {
+  background: var(--bg);
 }
-.light-glow {
-  animation: glow 2s ease-in-out infinite;
+::-webkit-scrollbar-thumb {
+  background: rgba(240, 237, 230, 0.3);
 }
-.word-float {
-  animation: float-up 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
-  will-change: transform, opacity, filter;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(240, 237, 230, 0.3) var(--bg);
 }
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-  }
-
-  .dark {
-    --background: 0 0% 3%;
-    /* Deep black */
-    --foreground: 210 40% 98%;
-
-    --card: 0 0% 5%;
-    /* Slightly lighter black */
-    --card-foreground: 210 40% 98%;
-
-    --popover: 0 0% 4%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-  }
-}
-
+/* ─── Base ─────────────────────────────────────────────── */
 @layer base {
   * {
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground tracking-wider;
-    font-feature-settings: "rlig" 1, "calt" 1;
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
-  
+
+  body {
+    background-color: var(--bg);
+    color: var(--cream);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    @apply font-sans;
+  }
+
   img {
     -webkit-user-drag: none;
     user-select: none;
     -webkit-user-select: none;
-    pointer-events: none; /* Disables click/hover unless wrapped or overridden */
+    pointer-events: none;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-heading tracking-wide;
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
   }
 }
 
-/* Lenis Recommended CSS */
+/* ─── Lenis ─────────────────────────────────────────────── */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -163,11 +117,44 @@ html.lenis body {
   pointer-events: none;
 }
 
+/* ─── Utilities ─────────────────────────────────────────── */
 @layer utilities {
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .text-cream { color: var(--cream); }
+  .bg-site   { background-color: var(--bg); }
 }
 
 ::selection {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(240, 237, 230, 0.15);
+  color: var(--cream);
+}
+
+/* ─── Marquee ────────────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 24s linear infinite;
+}
+
+/* ─── Underline hover draw ───────────────────────────────── */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--cream);
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
 }

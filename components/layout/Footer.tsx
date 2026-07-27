@@ -1,60 +1,99 @@
-import Image from 'next/image';
+import MagneticButton from '@/components/ui/MagneticButton';
+
+const navLinks = [
+  { name: 'Work',     href: '/work'     },
+  { name: 'Services', href: '/services' },
+  { name: 'About',    href: '/about'    },
+  { name: 'Blogs',    href: '/blogs'    },
+];
+
+const socialLinks = [
+  { name: 'Instagram', href: 'https://instagram.com/waterplane.in' },
+  { name: 'LinkedIn',  href: 'https://linkedin.com/company/waterplane' },
+  { name: 'X',         href: 'https://x.com/waterplanein' },
+];
 
 export default function Footer() {
-    return (
-        <footer className="relative bg-neutral-950 text-white py-20 overflow-hidden">
-            <div className="container mx-auto px-4 md:px-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
-                    <div>
-                        <div className="relative w-48 h-12 mb-6">
-                            <Image
-                                src="/logos/waterplane-white_text_blackBG.svg"
-                                alt="WaterPlane"
-                                fill
-                                className="object-contain object-left"
-                            />
-                        </div>
-                        <p className="text-neutral-400 max-w-sm">
-                            The Digital Growth Partner for the New Internet. Strategy, content, and AI-driven growth.
-                        </p>
-                    </div>
-                    <div className="grid grid-cols-2 gap-8">
-                        <div>
-                            <h4 className="font-bold mb-4 text-neutral-200">Links</h4>
-                            <ul className="space-y-2 text-neutral-400">
-                                <li><a href="/" className="hover:text-white transition-colors">Home</a></li>
-                                <li><a href="/services" className="hover:text-white transition-colors">Services</a></li>
-                                <li><a href="/dives" className="hover:text-white transition-colors">Dives</a></li>
-                                <li><a href="/about" className="hover:text-white transition-colors">About</a></li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 className="font-bold mb-4 text-neutral-200">Socials</h4>
-                            <ul className="space-y-2 text-neutral-400">
-                                <li><a href="https://instagram.com/waterplane.in" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Instagram</a></li>
-                                <li><a href="https://linkedin.com/company/waterplane" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">LinkedIn</a></li>
-                                <li><a href="https://x.com/waterplanein" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Twitter/X</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div className="border-t border-neutral-900 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-neutral-500">
-                    <p>&copy; {new Date().getFullYear()} WaterPlane. All rights reserved.</p>
+  return (
+    <footer
+      className="relative overflow-hidden border-t"
+      style={{ backgroundColor: '#080808', borderColor: 'rgba(240,237,230,0.1)' }}
+    >
+      {/* Giant WP watermark */}
+      <div
+        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
+        style={{ opacity: 0.03 }}
+        aria-hidden
+      >
+        <span
+          className="font-heading text-[#f0ede6]"
+          style={{ fontSize: '40vw', lineHeight: 1, fontWeight: 700 }}
+        >
+          WP
+        </span>
+      </div>
 
-                </div>
+      {/* Top big CTA */}
+      <div className="relative px-8 pt-24 pb-16">
+        <h2
+          className="font-heading text-[#f0ede6] mb-12"
+          style={{ fontSize: '6vw', lineHeight: 1.05, fontWeight: 700 }}
+        >
+          LET&apos;S BUILD /<br />SOMETHING /<br />GREAT.
+        </h2>
+        <MagneticButton>
+          <a
+            href="https://cal.com/waterplane"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="BOOK"
+            className="inline-flex items-center gap-3 px-8 py-4 border border-[#f0ede6] text-[#f0ede6] text-sm uppercase tracking-[0.2em] hover:bg-[#f0ede6] hover:text-[#080808] transition-colors"
+          >
+            Schedule a Call →
+          </a>
+        </MagneticButton>
+      </div>
 
-                {/* Giant Logo/Text Watermark */}
-                <div className="absolute bottom-0 left-0 w-full overflow-hidden pointer-events-none opacity-5 select-none flex justify-center translate-y-[30%]">
-                    <div className="relative w-[120vw] h-[40vh]">
-                        <Image
-                            src="/logos/waterplane-white_text_blackBG.svg"
-                            alt="WaterPlane Watermark"
-                            fill
-                            className="object-contain"
-                        />
-                    </div>
-                </div>
-            </div>
-        </footer>
-    );
+      {/* Thin line */}
+      <div className="mx-8" style={{ height: 1, backgroundColor: 'rgba(240,237,230,0.1)' }} />
+
+      {/* Bottom row */}
+      <div className="relative px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div className="flex flex-col gap-1">
+          <span className="text-[11px] uppercase tracking-[0.2em] text-[#f0ede6]/40">
+            © 2025 WaterPlane
+          </span>
+          <span className="text-[11px] uppercase tracking-[0.2em] text-[#f0ede6]/30">
+            Lucknow, India
+          </span>
+        </div>
+
+        <nav className="flex items-center gap-6">
+          {navLinks.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="text-[11px] uppercase tracking-[0.2em] text-[#f0ede6]/50 hover:text-[#f0ede6] transition-colors"
+            >
+              {l.name}
+            </a>
+          ))}
+        </nav>
+
+        <nav className="flex items-center gap-6">
+          {socialLinks.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] uppercase tracking-[0.2em] text-[#f0ede6]/50 hover:text-[#f0ede6] transition-colors"
+            >
+              {l.name}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </footer>
+  );
 }
