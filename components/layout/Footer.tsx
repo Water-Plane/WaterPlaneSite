@@ -51,7 +51,7 @@ export default function Footer() {
 
       {/* Oversized wordmark */}
       <div aria-hidden className="select-none pointer-events-none px-6 md:px-8 pb-6">
-        <div className="font-heading text-[#f0ede6] leading-[0.9] tracking-[-0.02em] whitespace-nowrap opacity-[0.06]" style={{ fontSize: '11.5vw', fontWeight: 500 }}>
+        <div className="font-heading text-[#f0ede6] leading-[0.9] tracking-[-0.02em] whitespace-nowrap opacity-[0.06]" style={{ fontSize: '11.5vw', fontWeight: 400 }}>
           WATERPLANE
         </div>
       </div>

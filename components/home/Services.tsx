@@ -15,7 +15,7 @@ export default function Services() {
         <MaskLines
           lines={['WHAT WE', 'BUILD.']}
           className="font-heading text-[#f0ede6] leading-[0.95] tracking-tight"
-          style={{ fontSize: 'clamp(2.75rem, 7vw, 8rem)' }}
+          style={{ fontSize: 'clamp(2.5rem, 5.5vw, 6rem)' }}
         />
         <p className="hidden md:block text-[10px] uppercase tracking-[0.3em] text-[#f0ede6]/40 mb-3">Services / 05</p>
       </div>

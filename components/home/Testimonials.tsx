@@ -20,7 +20,7 @@ export default function Testimonials({ testimonials }: { testimonials: Testimoni
           <MaskLines
             lines={['KIND', 'WORDS.']}
             className="font-heading text-[#f0ede6] leading-[0.95] tracking-tight"
-            style={{ fontSize: 'clamp(2.75rem, 6vw, 6.5rem)' }}
+            style={{ fontSize: 'clamp(2.25rem, 5vw, 5rem)' }}
           />
         </div>
 

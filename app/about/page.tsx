@@ -78,7 +78,7 @@ export default function AboutPage() {
       <section className="px-6 md:px-8 py-28 md:py-40 grid md:grid-cols-2 gap-16">
         <div>
           <p className="text-[10px] uppercase tracking-[0.3em] text-[#f0ede6]/40 mb-6">( Approach )</p>
-          <MaskLines lines={['DUAL-TRACK', 'MODEL.']} className="font-heading tracking-tight leading-[0.95]" style={{ fontSize: 'clamp(2.5rem, 6vw, 6.5rem)' }} />
+          <MaskLines lines={['DUAL-TRACK', 'MODEL.']} className="font-heading tracking-tight leading-[0.95]" style={{ fontSize: 'clamp(2.25rem, 5vw, 5rem)' }} />
           <p className="mt-8 text-[#f0ede6]/60 max-w-sm leading-relaxed">
             We don&apos;t just &ldquo;post content&rdquo; — we engineer digital ecosystems. From technical SEO frameworks to cinematic storytelling.
           </p>
@@ -101,7 +101,7 @@ export default function AboutPage() {
 
       <section className="px-6 md:px-8 pb-40">
         <div className="flex items-end justify-between mb-12">
-          <MaskLines lines={['THE SQUAD.']} className="font-heading tracking-tight" style={{ fontSize: 'clamp(2.5rem, 6vw, 6.5rem)' }} />
+          <MaskLines lines={['THE SQUAD.']} className="font-heading tracking-tight" style={{ fontSize: 'clamp(2.25rem, 5vw, 5rem)' }} />
           <span className="text-[#f0ede6]/30 text-sm mb-3">({String(TEAM.length).padStart(2, '0')})</span>
         </div>
         <div className="border-t border-[#f0ede6]/10">
