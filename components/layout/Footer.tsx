@@ -9,7 +9,6 @@ const navLinks = [
   { name: 'Work',     href: '/work'     },
   { name: 'Services', href: '/services' },
   { name: 'About',    href: '/about'    },
-  { name: 'Blogs',    href: '/blogs'    },
 ];
 
 const socialLinks = [

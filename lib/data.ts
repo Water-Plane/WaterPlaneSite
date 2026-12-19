@@ -288,3 +288,9 @@ What started as a one-month ad trial turned into a long-term growth partnership.
         ]
     }
 ];
+
+export type CaseStudy = (typeof CASE_STUDIES)[number];
+
+export function getCaseStudy(slug: string): CaseStudy | undefined {
+    return CASE_STUDIES.find((c) => c.slug === slug);
+}

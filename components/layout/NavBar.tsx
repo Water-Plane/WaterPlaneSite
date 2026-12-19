@@ -11,7 +11,6 @@ const links = [
   { name: 'Work',     href: '/work'     },
   { name: 'Services', href: '/services' },
   { name: 'About',    href: '/about'    },
-  { name: 'Blogs',    href: '/blogs'    },
 ];
 
 export default function NavBar() {

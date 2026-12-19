@@ -8,7 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '',
         '/about',
         '/services',
-        '/dives',
         '/work',
     ].map((route) => ({
         url: `${baseUrl}${route}`,

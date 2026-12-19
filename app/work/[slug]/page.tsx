@@ -1,4 +1,4 @@
-import { supabase } from "@/lib/supabase";
+import { CASE_STUDIES, getCaseStudy } from "@/lib/data";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import ReactMarkdown from "react-markdown";
@@ -6,46 +6,16 @@ import CaseHero from "@/components/work/CaseHero";
 import TestimonialScroll from "@/components/work/TestimonialScroll";
 import type { Metadata } from "next";
 
-interface Testimonial {
-  content: string;
-  author: string;
-  image: string;
+export function generateStaticParams() {
+  return CASE_STUDIES.map((c) => ({ slug: c.slug }));
 }
 
-interface CaseStudy {
-  slug: string;
-  title: string;
-  category: string;
-  author: string;
-  date: string;
-  hero_image: string;
-  content: string;
-  gallery_images: string[];
-  testimonials: Testimonial[];
-}
-
-async function getCaseStudy(slug: string): Promise<CaseStudy | null> {
-  const { data } = await supabase
-    .from("case_studies")
-    .select("*")
-    .eq("slug", slug)
-    .single();
-  return data ?? null;
-}
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const project = await getCaseStudy(slug);
+  const project = getCaseStudy(slug);
   if (!project) return { title: "Not Found" };
   return { title: project.title, description: project.category };
 }
-
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
 
 export default async function CaseStudyPage({
   params,
@@ -53,13 +23,13 @@ export default async function CaseStudyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = await getCaseStudy(slug);
+  const project = getCaseStudy(slug);
   if (!project) notFound();
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#080808', color: '#f0ede6' }}>
 
-      <CaseHero project={project} />
+      <CaseHero project={{ ...project, hero_image: project.heroImage }} />
 
       {/* Content */}
       <section className="py-24 px-8">
@@ -78,10 +48,10 @@ export default async function CaseStudyPage({
       </section>
 
       {/* Gallery */}
-      {(project.gallery_images ?? []).length > 0 && (
+      {project.galleryImages.length > 0 && (
         <section className="py-12 px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {(project.gallery_images ?? []).map((img, i) => (
+            {project.galleryImages.map((img, i) => (
               <div
                 key={i}
                 className="relative overflow-hidden group"
@@ -100,7 +70,7 @@ export default async function CaseStudyPage({
       )}
 
       {/* Testimonials */}
-      {project.testimonials?.length > 0 && (
+      {project.testimonials.length > 0 && (
         <TestimonialScroll testimonials={project.testimonials} />
       )}
 
