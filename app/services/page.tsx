@@ -42,7 +42,7 @@ function ServiceSection({ service, index }: { service: typeof SERVICES[0]; index
           </ul>
           <MagneticButton>
             <a href={CAL_URL} target="_blank" rel="noopener noreferrer" data-cursor="BOOK" className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#f0ede6] border-b border-[#f0ede6]/40 pb-1 hover:border-[#f0ede6] transition-colors">
-              Discuss this →
+              Book a call →
             </a>
           </MagneticButton>
         </div>
@@ -54,7 +54,7 @@ function ServiceSection({ service, index }: { service: typeof SERVICES[0]; index
 export default function ServicesPage() {
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#080808', color: '#f0ede6' }}>
-      <PageHero eyebrow="( Services )" lines={['ENGINEERED /', 'SOLUTIONS.']} sub="Scalable infrastructure for the new internet." count={SERVICES.length} />
+      <PageHero eyebrow="Services" lines={['What we', 'build.']} sub="Software and AI for growing businesses." count={SERVICES.length} />
       {SERVICES.map((s, i) => (
         <ServiceSection key={s.number} service={s} index={i} />
       ))}

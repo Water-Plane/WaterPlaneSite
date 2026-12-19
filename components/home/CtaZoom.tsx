@@ -25,9 +25,9 @@ export default function CtaZoom() {
         <motion.div className="absolute inset-0 bg-[#f0ede6]" style={{ clipPath: clip }} />
 
         <motion.div style={{ scale: textScale, opacity: textOpacity }} className="relative z-10 text-center px-6 text-[#080808]">
-          <p className="text-[10px] uppercase tracking-[0.3em] mb-8 opacity-60">Have a project in mind?</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] mb-8 opacity-60">Have a project?</p>
           <h2 className="font-heading leading-[0.92] tracking-[-0.02em] mb-12" style={{ fontSize: 'clamp(2.5rem, 7.5vw, 8rem)' }}>
-            LET&apos;S BUILD<br />SOMETHING<br />GREAT.
+            Let&apos;s talk<br />about your<br />project.
           </h2>
           <MagneticButton>
             <a
@@ -37,7 +37,7 @@ export default function CtaZoom() {
               data-cursor="BOOK"
               className="inline-flex items-center gap-3 px-10 py-5 bg-[#080808] text-[#f0ede6] text-sm uppercase tracking-[0.2em] hover:bg-black transition-colors"
             >
-              Schedule a Call →
+              Book a call →
             </a>
           </MagneticButton>
         </motion.div>

@@ -45,7 +45,7 @@ function WorkCard({ project, index }: { project: CaseStudy; index: number }) {
 export default function WorkGrid({ projects }: { projects: CaseStudy[] }) {
   return (
     <>
-      <PageHero eyebrow="( Portfolio )" lines={['ALL /', 'WORK.']} count={projects.length} sub="Brands we've built, launched and grown." />
+      <PageHero eyebrow="Our work" lines={['Our', 'work.']} count={projects.length} sub="Projects we have delivered for clients." />
       <section className="px-6 md:px-8 pb-40">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16">
           {projects.map((project, i) => (

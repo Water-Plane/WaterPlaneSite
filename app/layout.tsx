@@ -25,14 +25,14 @@ export const viewport = { themeColor: "#080808" };
 export const metadata: Metadata = {
   metadataBase: new URL('https://waterplane.in'),
   title: {
-    default: 'WaterPlane | Digital Growth Partner',
+    default: 'WaterPlane | IT Services and Software Development',
     template: '%s | WaterPlane',
   },
-  description: "Helping ambitious brands and creators move from offline to online. Premier digital agency for web development, AI content, and strategic growth.",
-  keywords: ["WaterPlane", "Digital Agency Lucknow", "Web Development", "AI Content", "Strategic Growth"],
+  description: "IT services company in Lucknow, India. We build websites, web apps, AI tools and automation for businesses.",
+  keywords: ["WaterPlane", "IT services Lucknow", "Web development", "AI automation", "Software development"],
   openGraph: {
-    title: 'WaterPlane | Digital Growth Partner',
-    description: "Helping ambitious brands and creators move from offline to online. Premier digital agency for web development, AI content, and strategic growth.",
+    title: 'WaterPlane | IT Services and Software Development',
+    description: "IT services company in Lucknow, India. We build websites, web apps, AI tools and automation for businesses.",
     url: 'https://waterplane.in',
     siteName: 'WaterPlane',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],

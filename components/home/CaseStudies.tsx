@@ -49,10 +49,10 @@ export default function CaseStudies({ projects }: { projects: Project[] }) {
       <div className="sticky top-0 h-screen overflow-hidden flex flex-col justify-center">
         <div className="absolute top-24 md:top-28 left-6 md:left-8 right-6 md:right-8 flex items-end justify-between z-10">
           <h2 className="font-heading text-[#f0ede6] tracking-tight" style={{ fontSize: 'clamp(2.25rem, 5vw, 5rem)', lineHeight: 0.95 }}>
-            SELECTED /<br />WORK
+            Our work.
           </h2>
           <Link href="/work" data-cursor="ALL" className="nav-link text-[11px] uppercase tracking-[0.2em] text-[#f0ede6]/70 hover:text-[#f0ede6] transition-colors mb-1">
-            View all →
+            See all work →
           </Link>
         </div>
 

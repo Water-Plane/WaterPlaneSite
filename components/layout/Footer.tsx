@@ -24,7 +24,7 @@ export default function Footer() {
     <footer className="relative overflow-hidden border-t border-[#f0ede6]/10 bg-[#080808]">
       <div className="px-6 md:px-8 pt-20 pb-12 grid md:grid-cols-[2fr_1fr_1fr] gap-12">
         <Reveal>
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[#f0ede6]/40 mb-6">Got an idea?</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-[#f0ede6]/40 mb-6">Have a project?</p>
           <MagneticButton>
             <a
               href={CAL_URL}
@@ -33,7 +33,7 @@ export default function Footer() {
               data-cursor="BOOK"
               className="inline-flex items-center gap-3 px-8 py-4 border border-[#f0ede6] text-[#f0ede6] text-sm uppercase tracking-[0.2em] hover:bg-[#f0ede6] hover:text-[#080808] transition-colors"
             >
-              Schedule a Call →
+              Book a call →
             </a>
           </MagneticButton>
         </Reveal>

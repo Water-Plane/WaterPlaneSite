@@ -6,7 +6,7 @@ import LineReveal from '@/components/ui/LineReveal';
 import MagneticButton from '@/components/ui/MagneticButton';
 import { CAL_URL, EASE } from '@/lib/content';
 
-const HEADLINE = ['DIGITAL', 'GROWTH FOR', 'THE NEW', 'INTERNET'];
+const HEADLINE = ['Software that', 'grows your', 'business.'];
 
 const maskVariants = {
   hidden: { y: '110%' },
@@ -64,8 +64,8 @@ export default function Hero() {
 
       {/* Meta row */}
       <div className="relative z-10 px-6 md:px-8 pt-32 md:pt-36 flex justify-between items-start">
-        <span className="text-[10px] uppercase tracking-[0.25em] text-[#f0ede6]/50">Digital Growth Agency</span>
-        <span className="text-[10px] uppercase tracking-[0.25em] text-[#f0ede6]/50">Lucknow, IN — Est. 2024</span>
+        <span className="text-[10px] uppercase tracking-[0.25em] text-[#f0ede6]/50">IT services company</span>
+        <span className="text-[10px] uppercase tracking-[0.25em] text-[#f0ede6]/50">Lucknow, India — Since 2024</span>
       </div>
       <div className="relative z-10 px-6 md:px-8 mt-4 text-[#f0ede6]/20">
         <LineReveal delay={0.5} />
@@ -93,7 +93,7 @@ export default function Hero() {
           variants={{ visible: { opacity: 1, y: 0, transition: { delay: 0.9, duration: 0.9, ease: EASE } } }}
         >
           <p className="text-[#f0ede6]/60 text-base leading-relaxed max-w-xs">
-            Strategy, high-fidelity content, and AI-driven growth for ambitious brands.
+            We build websites, apps and AI tools for businesses, and support them after launch.
           </p>
           <MagneticButton>
             <a
@@ -103,7 +103,7 @@ export default function Hero() {
               data-cursor="BOOK"
               className="inline-flex items-center gap-3 px-8 py-4 bg-[#f0ede6] text-[#080808] text-sm uppercase tracking-[0.2em] font-medium hover:bg-white transition-colors"
             >
-              Schedule a Call →
+              Book a call →
             </a>
           </MagneticButton>
         </motion.div>

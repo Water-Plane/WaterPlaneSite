@@ -3,33 +3,33 @@ export const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 export const SERVICES = [
   {
     number: '01',
-    title: 'Custom Web Applications',
-    tagline: 'Scalable software tailored to your business logic.',
-    stack: ['SaaS MVPs & Client Portals', 'Custom CRMs & ERP Systems', 'Complex E-commerce Platforms', 'Full-Stack MERN Architecture'],
+    title: 'Websites and web apps.',
+    tagline: 'We build the software. You run your business.',
+    stack: ['Business websites', 'Customer portals and SaaS products', 'CRM and ERP systems', 'Online stores'],
   },
   {
     number: '02',
-    title: 'AI Solutions & Automation',
-    tagline: 'Intelligent systems that eliminate manual work.',
-    stack: ['Custom Gen AI Chatbots', 'WhatsApp Business Bots', 'Autonomous Meta Ads Agents', 'Python Workflow Automation'],
+    title: 'AI and automation.',
+    tagline: 'We automate the repetitive work. Your team does the rest.',
+    stack: ['AI chatbots', 'WhatsApp business bots', 'Ad automation for Meta', 'Workflow automation with Python'],
   },
   {
     number: '03',
-    title: 'Internal Tools & Utilities',
-    tagline: 'Custom software to supercharge daily operations.',
-    stack: ['Inventory & Data Dashboards', 'Desktop Productivity Apps', 'Cross-Platform Utilities', 'Custom Client Portals'],
+    title: 'Internal tools.',
+    tagline: 'We build the tools. Your team saves hours every week.',
+    stack: ['Inventory and data dashboards', 'Desktop apps', 'Cross-platform utilities', 'Admin panels'],
   },
   {
     number: '04',
-    title: 'API & Integrations',
-    tagline: 'Connecting your digital ecosystem seamlessly.',
-    stack: ['Custom API Development', 'Payment Gateways (Stripe/Razorpay)', 'Headless CMS Integration', 'Secure Data Pipelines'],
+    title: 'APIs and integrations.',
+    tagline: 'We connect your tools. Your data stays in sync.',
+    stack: ['Custom API development', 'Payment gateways (Stripe, Razorpay)', 'CMS integration', 'Secure data pipelines'],
   },
   {
     number: '05',
-    title: 'Tech Consulting & Audits',
-    tagline: 'Blueprinting your technical roadmap before you build.',
-    stack: ['System Architecture Design', 'Codebase & Speed Audits', 'Security Vulnerability Checks', 'Infrastructure Scaling'],
+    title: 'Tech consulting.',
+    tagline: 'We review your system. You get a clear plan.',
+    stack: ['System design', 'Code and speed audits', 'Security checks', 'Scaling and hosting advice'],
   },
 ];
 
@@ -43,3 +43,10 @@ export const TEAM = [
 ];
 
 export const CAL_URL = 'https://cal.com/waterplane';
+
+export const STEPS = [
+  { n: '01', title: 'Talk.', text: 'Tell us what you need on a short call.' },
+  { n: '02', title: 'Plan.', text: 'We send a clear scope, timeline and price.' },
+  { n: '03', title: 'Build.', text: 'We design and develop, with regular updates.' },
+  { n: '04', title: 'Support.', text: 'After launch we fix, improve and maintain.' },
+];

@@ -13,11 +13,11 @@ export default function Services() {
     <section className="py-28 md:py-40 px-6 md:px-8 bg-[#080808]">
       <div className="flex items-end justify-between mb-16 gap-6">
         <MaskLines
-          lines={['WHAT WE', 'BUILD.']}
+          lines={['Our services.']}
           className="font-heading text-[#f0ede6] leading-[0.95] tracking-tight"
           style={{ fontSize: 'clamp(2.5rem, 5.5vw, 6rem)' }}
         />
-        <p className="hidden md:block text-[10px] uppercase tracking-[0.3em] text-[#f0ede6]/40 mb-3">Services / 05</p>
+        <p className="hidden md:block text-[10px] uppercase tracking-[0.3em] text-[#f0ede6]/40 mb-3">Five services</p>
       </div>
 
       <div className="border-t border-[#f0ede6]/10" onMouseLeave={() => setActive(null)}>

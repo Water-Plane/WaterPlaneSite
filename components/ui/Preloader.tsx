@@ -52,7 +52,7 @@ export default function Preloader() {
         >
           <div className="flex justify-between text-[10px] uppercase tracking-[0.25em] text-[#f0ede6]/50">
             <span>WaterPlane</span>
-            <span>Digital Growth Agency</span>
+            <span>IT services</span>
           </div>
           <div className="flex items-end justify-between">
             <span

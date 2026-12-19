@@ -16,9 +16,9 @@ export default function Testimonials({ testimonials }: { testimonials: Testimoni
     <section className="py-28 md:py-40 px-6 md:px-8 bg-[#080808]">
       <div className="grid md:grid-cols-[1fr_2fr] gap-12 md:gap-20">
         <div className="md:sticky md:top-32 self-start">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[#f0ede6]/40 mb-6">( Client feedback )</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-[#f0ede6]/40 mb-6">Reviews</p>
           <MaskLines
-            lines={['KIND', 'WORDS.']}
+            lines={['What clients', 'say.']}
             className="font-heading text-[#f0ede6] leading-[0.95] tracking-tight"
             style={{ fontSize: 'clamp(2.25rem, 5vw, 5rem)' }}
           />

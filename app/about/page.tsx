@@ -29,9 +29,9 @@ function JourneyZoom() {
           <div className="absolute inset-0 bg-black/45" />
         </motion.div>
         <motion.div style={{ opacity: textOpacity, y: textY }} className="absolute inset-x-0 bottom-0 px-6 md:px-8 pb-16 max-w-3xl">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[#f0ede6]/60 mb-5">( The journey )</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-[#f0ede6]/60 mb-5">Our story</p>
           <p className="font-heading text-[#f0ede6]" style={{ fontSize: 'clamp(1.5rem, 3vw, 3rem)', lineHeight: 1.15 }}>
-            We started in a small room. Now we build entire digital ecosystems for ambitious brands.
+            We started small in 2024. Today we build websites, apps and AI tools for businesses.
           </p>
         </motion.div>
       </div>
@@ -63,13 +63,13 @@ function TeamRow({ member, index }: { member: typeof TEAM[0]; index: number }) {
 export default function AboutPage() {
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#080808', color: '#f0ede6' }}>
-      <PageHero eyebrow="( About )" lines={['FROM OFFLINE /', 'TO ONLINE.']} sub="We started in a small room. Now we build entire digital ecosystems for ambitious brands." />
+      <PageHero eyebrow="About" lines={['About', 'WaterPlane.']} sub="An IT services team in Lucknow, India." />
 
       <section className="px-6 md:px-8 py-28 md:py-40">
         <ScrollWords
           className="font-heading max-w-[26ch] leading-[1.1]"
           style={{ fontSize: 'clamp(1.75rem, 4.5vw, 4.5rem)' }}
-          text="WaterPlane was born from a simple observation: great businesses were failing to translate their offline excellence into online dominance. We bridge that gap."
+          text="WaterPlane is an IT services company. We help businesses get online, automate their work and build the software they need."
         />
       </section>
 
@@ -77,16 +77,16 @@ export default function AboutPage() {
 
       <section className="px-6 md:px-8 py-28 md:py-40 grid md:grid-cols-2 gap-16">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[#f0ede6]/40 mb-6">( Approach )</p>
-          <MaskLines lines={['DUAL-TRACK', 'MODEL.']} className="font-heading tracking-tight leading-[0.95]" style={{ fontSize: 'clamp(2.25rem, 5vw, 5rem)' }} />
+          <p className="text-[10px] uppercase tracking-[0.3em] text-[#f0ede6]/40 mb-6">How we work</p>
+          <MaskLines lines={['Build first.', 'Grow next.']} className="font-heading tracking-tight leading-[0.95]" style={{ fontSize: 'clamp(2.25rem, 5vw, 5rem)' }} />
           <p className="mt-8 text-[#f0ede6]/60 max-w-sm leading-relaxed">
-            We don&apos;t just &ldquo;post content&rdquo; — we engineer digital ecosystems. From technical SEO frameworks to cinematic storytelling.
+            Two steps, one team. We build your product, then help it reach customers.
           </p>
         </div>
         <div className="flex flex-col gap-6">
           {[
-            { label: 'Track A: Brand', text: 'Building the narrative. Who you are, what you stand for, and why it matters. Long-term equity and recognition.' },
-            { label: 'Track B: Client', text: 'Driving the revenue. Lead generation, conversion optimization, and customer service. Immediate impact and ROI.' },
+            { label: 'Build', text: 'We design and develop your website, app or internal tool, from first plan to launch.' },
+            { label: 'Grow', text: 'After launch we help with content, ads and automation so your product brings in customers.' },
           ].map((t, i) => (
             <Reveal key={t.label} delay={i * 0.12}>
               <div className="p-8 md:p-10 border border-[#f0ede6]/10 bg-[#f0ede6]/[0.02] hover:border-[#f0ede6]/40 transition-colors duration-500">
@@ -95,13 +95,12 @@ export default function AboutPage() {
               </div>
             </Reveal>
           ))}
-          <p className="text-[10px] uppercase tracking-[0.2em] text-[#f0ede6]/30">Goal alignment governed by RACI model.</p>
         </div>
       </section>
 
       <section className="px-6 md:px-8 pb-40">
         <div className="flex items-end justify-between mb-12">
-          <MaskLines lines={['THE SQUAD.']} className="font-heading tracking-tight" style={{ fontSize: 'clamp(2.25rem, 5vw, 5rem)' }} />
+          <MaskLines lines={['Our team.']} className="font-heading tracking-tight" style={{ fontSize: 'clamp(2.25rem, 5vw, 5rem)' }} />
           <span className="text-[#f0ede6]/30 text-sm mb-3">({String(TEAM.length).padStart(2, '0')})</span>
         </div>
         <div className="border-t border-[#f0ede6]/10">

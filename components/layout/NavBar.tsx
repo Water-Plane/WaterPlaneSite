@@ -83,7 +83,7 @@ export default function NavBar() {
                 data-cursor="BOOK"
                 className="text-[11px] uppercase tracking-[0.2em] px-5 py-2 rounded-full border border-[#f0ede6]/40 text-[#f0ede6] hover:bg-[#f0ede6] hover:text-[#080808] transition-colors"
               >
-                Let&apos;s Talk →
+                Book a call →
               </a>
             </MagneticButton>
           </nav>
@@ -128,7 +128,7 @@ export default function NavBar() {
               ))}
             </nav>
             <a href={CAL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center px-8 py-4 bg-[#f0ede6] text-[#080808] text-sm uppercase tracking-[0.2em] font-medium">
-              Schedule a Call →
+              Book a call →
             </a>
           </motion.div>
         )}
