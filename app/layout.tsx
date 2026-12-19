@@ -10,6 +10,8 @@ import { cn } from "@/lib/utils";
 import CustomCursor from "@/components/ui/CustomCursor";
 import CursorTrail from "@/components/ui/CursorTrail";
 import ImageProtection from "@/components/utils/ImageProtection";
+import ScrollProgress from "@/components/ui/ScrollProgress";
+import Preloader from "@/components/ui/Preloader";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const clash = localFont({
@@ -17,6 +19,8 @@ const clash = localFont({
   variable: "--font-clash",
   weight: "200 700",
 });
+
+export const viewport = { themeColor: "#080808" };
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://waterplane.in'),
@@ -44,7 +48,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={cn(inter.variable, clash.variable, "bg-site text-cream antialiased font-sans cursor-none")}>
+      <body className={cn(inter.variable, clash.variable, "bg-site text-cream antialiased font-sans")}>
+        <Preloader />
+        <ScrollProgress />
         <CustomCursor />
         <CursorTrail />
         <ImageProtection />

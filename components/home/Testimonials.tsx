@@ -1,8 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import LineReveal from '@/components/ui/LineReveal';
+import { MaskLines, Reveal } from '@/components/ui/Reveal';
 
 interface Testimonial {
   content: string;
@@ -11,63 +9,37 @@ interface Testimonial {
   projectTitle?: string;
 }
 
-function TestimonialRow({ t, index }: { t: Testimonial; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-5% 0px' });
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 30 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.8, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-      className="py-10 flex flex-col md:flex-row gap-8 md:gap-16 border-b"
-      style={{ borderColor: 'rgba(240,237,230,0.1)' }}
-    >
-      <p className="flex-1 text-[#f0ede6]/80 text-lg md:text-xl leading-relaxed font-light">
-        &ldquo;{t.content}&rdquo;
-      </p>
-      <div className="md:w-[30%] flex flex-col gap-1 justify-end">
-        <span className="font-heading text-[#f0ede6] text-sm uppercase tracking-[0.15em]">
-          {t.author}
-        </span>
-        {t.projectTitle && (
-          <span className="text-[10px] uppercase tracking-[0.2em] text-[#f0ede6]/40">
-            {t.projectTitle}
-          </span>
-        )}
-      </div>
-    </motion.div>
-  );
-}
-
 export default function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
-  const headerRef = useRef<HTMLDivElement>(null);
-  const headerInView = useInView(headerRef, { once: true });
-
   if (!testimonials.length) return null;
 
   return (
-    <section className="py-32 px-8" style={{ backgroundColor: '#080808' }}>
-      {/* Header */}
-      <div ref={headerRef} className="mb-12">
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={headerInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-[10px] uppercase tracking-[0.3em] text-[#f0ede6]/40 mb-4"
-        >
-          Client / Feedback.
-        </motion.p>
-        <LineReveal />
+    <section className="py-28 md:py-40 px-6 md:px-8 bg-[#080808]">
+      <div className="grid md:grid-cols-[1fr_2fr] gap-12 md:gap-20">
+        <div className="md:sticky md:top-32 self-start">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-[#f0ede6]/40 mb-6">( Client feedback )</p>
+          <MaskLines
+            lines={['KIND', 'WORDS.']}
+            className="font-heading text-[#f0ede6] leading-[0.95] tracking-tight"
+            style={{ fontSize: 'clamp(2.75rem, 6vw, 6.5rem)' }}
+          />
+        </div>
+
+        <div className="border-t border-[#f0ede6]/10">
+          {testimonials.map((t, i) => (
+            <Reveal key={i} delay={0.05}>
+              <figure className="py-10 md:py-14 border-b border-[#f0ede6]/10 group">
+                <blockquote className="text-[#f0ede6]/85 font-light leading-snug transition-colors group-hover:text-[#f0ede6]" style={{ fontSize: 'clamp(1.25rem, 2.2vw, 2rem)' }}>
+                  &ldquo;{t.content}&rdquo;
+                </blockquote>
+                <figcaption className="mt-6 flex items-center gap-4 text-[10px] uppercase tracking-[0.2em]">
+                  <span className="text-[#f0ede6]">{t.author}</span>
+                  {t.projectTitle && <span className="text-[#f0ede6]/40">— {t.projectTitle}</span>}
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
       </div>
-
-      {/* Top border */}
-      <div style={{ height: 1, backgroundColor: 'rgba(240,237,230,0.1)' }} />
-
-      {testimonials.map((t, i) => (
-        <TestimonialRow key={i} t={t} index={i} />
-      ))}
     </section>
   );
 }

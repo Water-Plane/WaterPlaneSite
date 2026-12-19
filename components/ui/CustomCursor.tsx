@@ -21,6 +21,7 @@ export default function CustomCursor() {
   const ringY = useSpring(mouseY, { damping: 20, stiffness: 150 });
 
   useEffect(() => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     setMounted(true);
 
     const onMove = (e: MouseEvent) => {

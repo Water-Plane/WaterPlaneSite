@@ -10,6 +10,7 @@ export default function CursorTrail() {
   const rafRef = useRef<number>(0);
 
   useEffect(() => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 

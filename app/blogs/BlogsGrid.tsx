@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useInView } from 'framer-motion';
 import LineReveal from '@/components/ui/LineReveal';
+import PageHero from '@/components/ui/PageHero';
 
 interface BlogPost {
   id: string;
@@ -78,38 +79,15 @@ function BlogCard({ post, index }: { post: BlogPost; index: number }) {
 }
 
 export default function BlogsGrid({ posts }: { posts: BlogPost[] }) {
-  const heroRef = useRef<HTMLDivElement>(null);
-  const heroInView = useInView(heroRef, { once: true });
-
   return (
     <>
-      {/* Hero */}
-      <section className="py-40 px-8 border-b" ref={heroRef} style={{ borderColor: 'rgba(240,237,230,0.1)' }}>
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={heroInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="font-heading leading-[0.9] tracking-[-0.02em] mb-6"
-          style={{ fontSize: 'clamp(4rem, 10vw, 12rem)' }}
-        >
-          INSIGHTS.
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={heroInView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.4, duration: 0.7 }}
-          className="text-[#f0ede6]/60 text-base max-w-md leading-relaxed"
-        >
-          Strategy, culture, and behind-the-scenes from the WaterPlane team.
-        </motion.p>
-      </section>
+      <PageHero eyebrow="( Journal )" lines={['INSIGHTS.']} sub="Strategy, culture, and behind-the-scenes from the WaterPlane team." count={posts.length} />
 
-      {/* Grid */}
-      <section className="px-8 py-20">
+      <section className="px-6 md:px-8 py-20">
         {posts.length === 0 ? (
           <p className="text-[#f0ede6]/30 text-sm uppercase tracking-[0.2em]">No posts yet — check back soon.</p>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
             {posts.map((post, i) => (
               <BlogCard key={post.id} post={post} index={i} />
             ))}

@@ -45,8 +45,11 @@ body::before {
 }
 
 /* ─── Cursor none ───────────────────────────────────────── */
-*, *::before, *::after {
-  cursor: none !important;
+@media (hover: hover) and (pointer: fine) {
+  body, a, button, [role="button"] { cursor: none; }
+}
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor-layer { display: none !important; }
 }
 
 /* ─── Custom scrollbar ───────────────────────────────────── */
@@ -158,3 +161,20 @@ html.lenis body {
 .nav-link:hover::after {
   width: 100%;
 }
+
+/* ─── Accessibility ──────────────────────────────────────── */
+:focus-visible {
+  outline: 1px solid var(--cream);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .animate-marquee { animation: none; }
+}
+
+.animate-marquee:hover { animation-play-state: paused; }

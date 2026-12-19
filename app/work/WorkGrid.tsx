@@ -1,10 +1,9 @@
 'use client';
 
-import { useRef } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useInView } from 'framer-motion';
-import LineReveal from '@/components/ui/LineReveal';
+import { Reveal } from '@/components/ui/Reveal';
+import PageHero from '@/components/ui/PageHero';
+import ParallaxImage from '@/components/ui/ParallaxImage';
 
 interface CaseStudy {
   slug: string;
@@ -15,94 +14,40 @@ interface CaseStudy {
 }
 
 function WorkCard({ project, index }: { project: CaseStudy; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-5% 0px' });
-
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 40 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.8, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-    >
-      <Link
-        href={`/work/${project.slug}`}
-        data-cursor="VIEW"
-        className="group block relative overflow-hidden"
-        style={{ aspectRatio: '4/3' }}
-      >
-        {project.hero_image && (
-          <Image
-            src={project.hero_image}
-            alt={project.title}
-            fill
-            className="object-cover grayscale brightness-50 group-hover:grayscale-0 group-hover:brightness-70 group-hover:scale-105 transition-all duration-700"
-            sizes="(max-width: 768px) 100vw, 50vw"
-          />
-        )}
-
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-
-        {/* Category — appears on hover */}
-        <div className="absolute top-6 left-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <span className="text-[10px] uppercase tracking-[0.25em] text-[#f0ede6]/70 bg-black/50 px-3 py-1">
-            {project.category}
-          </span>
+    <Reveal delay={(index % 2) * 0.1} y={60} className={index % 2 === 1 ? 'md:mt-32' : ''}>
+      <Link href={`/work/${project.slug}`} data-cursor="VIEW" className="group block">
+        <div className="relative overflow-hidden" style={{ aspectRatio: '4/5' }}>
+          {project.hero_image && (
+            <ParallaxImage
+              src={project.hero_image}
+              alt={project.title}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="absolute inset-0"
+              imgClassName="grayscale brightness-[0.6] group-hover:grayscale-0 group-hover:brightness-90 transition-all duration-700"
+            />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
+          <span className="absolute top-5 left-5 font-mono text-[11px] text-[#f0ede6]/70">{String(index + 1).padStart(2, '0')}</span>
+          <span className="absolute top-5 right-5 text-2xl text-[#f0ede6] opacity-0 -translate-x-2 translate-y-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-500">↗</span>
         </div>
-
-        {/* Title */}
-        <div className="absolute bottom-0 left-0 right-0 p-6">
-          <motion.h2
-            className="font-heading text-[#f0ede6] tracking-tight"
-            style={{ fontSize: 'clamp(1.25rem, 2.5vw, 2.5rem)', lineHeight: 1.1 }}
-            initial={{ y: 10, opacity: 0.7 }}
-            whileHover={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.3 }}
-          >
+        <div className="flex items-baseline justify-between gap-4 pt-5 border-b border-[#f0ede6]/10 pb-5 group-hover:border-[#f0ede6]/50 transition-colors duration-500">
+          <h2 className="font-heading text-[#f0ede6] tracking-tight" style={{ fontSize: 'clamp(1.5rem, 2.6vw, 2.75rem)', lineHeight: 1.1 }}>
             {project.title}
-          </motion.h2>
+          </h2>
+          <span className="text-[10px] uppercase tracking-[0.25em] text-[#f0ede6]/50 whitespace-nowrap">{project.category}</span>
         </div>
       </Link>
-    </motion.div>
+    </Reveal>
   );
 }
 
 export default function WorkGrid({ projects }: { projects: CaseStudy[] }) {
-  const heroRef = useRef<HTMLDivElement>(null);
-  const heroInView = useInView(heroRef, { once: true });
-
   return (
     <>
-      {/* Hero */}
-      <section className="py-40 px-8 border-b" ref={heroRef} style={{ borderColor: 'rgba(240,237,230,0.1)' }}>
-        <div className="flex items-end gap-4 mb-6">
-          <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="font-heading leading-[0.9] tracking-[-0.02em]"
-            style={{ fontSize: 'clamp(3.5rem, 8vw, 10rem)' }}
-          >
-            ALL /<br />WORK.
-          </motion.h1>
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={heroInView ? { opacity: 1 } : {}}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-[#f0ede6]/30 text-sm mb-2"
-          >
-            ({String(projects.length).padStart(2, '0')})
-          </motion.span>
-        </div>
-        <div className="text-[#f0ede6]/20">
-          <LineReveal delay={0.5} />
-        </div>
-      </section>
-
-      {/* Grid */}
-      <section className="px-8 py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <PageHero eyebrow="( Portfolio )" lines={['ALL /', 'WORK.']} count={projects.length} sub="Brands we've built, launched and grown." />
+      <section className="px-6 md:px-8 pb-40">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16">
           {projects.map((project, i) => (
             <WorkCard key={project.slug} project={project} index={i} />
           ))}

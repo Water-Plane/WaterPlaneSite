@@ -2,6 +2,7 @@ import { supabase } from "@/lib/supabase";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import ReactMarkdown from "react-markdown";
+import CaseHero from "@/components/work/CaseHero";
 import TestimonialScroll from "@/components/work/TestimonialScroll";
 import type { Metadata } from "next";
 
@@ -58,43 +59,7 @@ export default async function CaseStudyPage({
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#080808', color: '#f0ede6' }}>
 
-      {/* Hero */}
-      <section className="relative h-screen w-full flex flex-col justify-end pb-16 px-8">
-        {/* Full-screen image */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={project.hero_image}
-            alt={project.title}
-            fill
-            className="object-cover"
-            priority
-            style={{ opacity: 0.4 }}
-          />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, #080808 20%, transparent 70%)' }} />
-        </div>
-
-        <div className="relative z-10">
-          <span className="block mb-4 text-[10px] uppercase tracking-[0.3em] text-[#f0ede6]/60">
-            {project.category}
-          </span>
-          <h1
-            className="font-heading leading-[0.9] tracking-[-0.02em] mb-10"
-            style={{ fontSize: 'clamp(3rem, 8vw, 9rem)' }}
-          >
-            {project.title.toUpperCase()}
-          </h1>
-          <div className="flex gap-12 text-sm">
-            <div>
-              <span className="block text-[#f0ede6]/40 mb-1 text-[10px] uppercase tracking-[0.2em]">Author</span>
-              <span className="text-[#f0ede6]/80">{project.author}</span>
-            </div>
-            <div>
-              <span className="block text-[#f0ede6]/40 mb-1 text-[10px] uppercase tracking-[0.2em]">Date</span>
-              <span className="text-[#f0ede6]/80">{project.date}</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CaseHero project={project} />
 
       {/* Content */}
       <section className="py-24 px-8">
