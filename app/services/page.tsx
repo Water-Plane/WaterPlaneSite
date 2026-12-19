@@ -18,9 +18,9 @@ function ServiceSection({ service, index }: { service: typeof SERVICES[0]; index
       <motion.div
         aria-hidden
         style={{ y: numY, scale: numScale }}
-        className="absolute right-4 md:right-10 top-1/2 -translate-y-1/2 font-heading text-[#f0ede6]/[0.05] pointer-events-none select-none leading-none"
+        className="absolute right-4 md:right-10 top-1/2 -translate-y-1/2 font-heading text-[#f0ede6]/[0.04] pointer-events-none select-none leading-none"
       >
-        <span style={{ fontSize: 'clamp(10rem, 28vw, 30rem)', fontWeight: 700 }}>{service.number}</span>
+        <span style={{ fontSize: 'clamp(7rem, 18vw, 18rem)', fontWeight: 400 }}>{service.number}</span>
       </motion.div>
 
       <div className="relative px-6 md:px-8 py-24 md:py-36 grid md:grid-cols-[1fr_1.2fr] gap-12 md:gap-24">

@@ -31,7 +31,7 @@ export default function PageHero({ eyebrow, lines, sub, count }: { eyebrow: stri
             lines={lines}
             delay={0.2}
             className="font-heading leading-[0.9] tracking-[-0.02em]"
-            style={{ fontSize: 'clamp(3.25rem, 9vw, 10rem)' }}
+            style={{ fontSize: 'clamp(2.75rem, 7vw, 7.5rem)' }}
           />
           {count !== undefined && (
             <span className="text-[#f0ede6]/30 text-sm mb-3">({String(count).padStart(2, '0')})</span>

@@ -34,7 +34,7 @@ export default function Intro({ caseCount }: { caseCount: number }) {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-y-12 gap-x-6 pt-12">
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.08}>
-              <div className="font-heading text-[#f0ede6]" style={{ fontSize: 'clamp(3rem, 7vw, 7rem)', lineHeight: 1 }}>
+              <div className="font-heading text-[#f0ede6]" style={{ fontSize: 'clamp(2.5rem, 5vw, 5rem)', lineHeight: 1 }}>
                 <Counter to={s.value} suffix={s.suffix} />
               </div>
               <p className="mt-3 text-[10px] uppercase tracking-[0.25em] text-[#f0ede6]/40">{s.label}</p>

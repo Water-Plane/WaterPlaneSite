@@ -76,7 +76,7 @@ export default function Hero() {
         style={{ scale: textScale, y: textY, opacity: textOpacity }}
         className="relative z-10 flex-1 px-6 md:px-8 pt-12 pb-20 flex flex-col md:flex-row items-end justify-between gap-12 md:gap-16 origin-bottom-left"
       >
-        <h1 className="flex-1 font-heading text-[#f0ede6] leading-[0.9] tracking-[-0.02em]" style={{ fontSize: 'clamp(3.5rem, 10vw, 12rem)' }}>
+        <h1 className="flex-1 font-heading text-[#f0ede6] leading-[0.9] tracking-[-0.02em]" style={{ fontSize: 'clamp(3rem, 8vw, 9rem)' }}>
           {HEADLINE.map((line, i) => (
             <span key={i} className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
               <motion.span className="block" custom={i} variants={maskVariants} initial="hidden" animate={controls}>

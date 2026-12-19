@@ -95,6 +95,7 @@ body::before {
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
+    font-weight: 500;
   }
 }
 
@@ -178,3 +179,6 @@ html.lenis body {
 }
 
 .animate-marquee:hover { animation-play-state: paused; }
+
+/* Refined display type: medium weight everywhere Clash Display is used */
+.font-heading { font-weight: 500; }

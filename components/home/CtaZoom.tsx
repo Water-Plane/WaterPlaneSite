@@ -26,7 +26,7 @@ export default function CtaZoom() {
 
         <motion.div style={{ scale: textScale, opacity: textOpacity }} className="relative z-10 text-center px-6 text-[#080808]">
           <p className="text-[10px] uppercase tracking-[0.3em] mb-8 opacity-60">Have a project in mind?</p>
-          <h2 className="font-heading leading-[0.92] tracking-[-0.02em] mb-12" style={{ fontSize: 'clamp(3rem, 10vw, 11rem)' }}>
+          <h2 className="font-heading leading-[0.92] tracking-[-0.02em] mb-12" style={{ fontSize: 'clamp(2.5rem, 7.5vw, 8rem)' }}>
             LET&apos;S BUILD<br />SOMETHING<br />GREAT.
           </h2>
           <MagneticButton>

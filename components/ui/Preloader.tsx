@@ -57,7 +57,7 @@ export default function Preloader() {
           <div className="flex items-end justify-between">
             <span
               className="font-heading text-[#f0ede6] leading-none tabular-nums"
-              style={{ fontSize: 'clamp(5rem, 18vw, 18rem)' }}
+              style={{ fontSize: 'clamp(4rem, 12vw, 11rem)' }}
             >
               {String(count).padStart(3, '0')}
             </span>
