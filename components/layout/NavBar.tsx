@@ -9,7 +9,6 @@ import BookCall from '@/components/site/BookCall';
 const links = [
   { name: 'Services', href: '/services' },
   { name: 'Work', href: '/work' },
-  { name: 'About', href: '/about' },
 ];
 
 export default function NavBar() {
@@ -35,24 +34,24 @@ export default function NavBar() {
 
   return (
     <>
-      <header className={`fixed inset-x-0 top-0 z-50 border-b border-black/[0.06] transition-colors duration-300 ${open ? 'bg-paper' : 'bg-[#faf8f3]/80 backdrop-blur-xl backdrop-saturate-150'}`}>
-        <div className="wrap flex h-16 items-center justify-between">
-          <Link href="/" aria-label="WaterPlane home" onClick={close}>
-            <Image src="/logos/wordmark.svg" alt="" width={94} height={24} priority unoptimized />
+      <header className="fixed inset-x-0 top-0 z-50 bg-paper">
+        <div className="frame band flex h-16 items-stretch justify-between">
+          <Link href="/" aria-label="WaterPlane home" onClick={close} className="flex items-center px-3 md:px-5">
+            <Image src="/logos/wordmark.svg" alt="" width={150} height={38} priority unoptimized />
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-8 text-[15px] md:flex">
+          <nav aria-label="Primary" className="hidden items-stretch text-[17px] font-bold md:flex">
             {links.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 aria-current={pathname.startsWith(l.href) ? 'page' : undefined}
-                className="text-soft transition-colors hover:text-ink aria-[current=page]:text-ink"
+                className="cell flip flex items-center border-l-2 !border-[#0f0d0e] px-6 underline-offset-[6px] decoration-2 aria-[current=page]:underline lg:px-9"
               >
                 {l.name}
               </Link>
             ))}
-            <BookCall className="btn !px-4 !py-2 !text-[15px]" />
+            <BookCall className="cell negative flex items-center px-6 decoration-2 underline-offset-[6px] hover:underline lg:px-9" />
           </nav>
 
           <button
@@ -61,30 +60,24 @@ export default function NavBar() {
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="-mr-3 flex h-11 w-11 flex-col items-center justify-center gap-[7px] md:hidden"
+            className="flex w-16 flex-col border-l-2 border-ink items-center justify-center gap-[7px] md:hidden"
           >
-            <span className={`h-[1.5px] w-5 bg-ink transition-transform duration-300 ${open ? 'translate-y-[4.25px] rotate-45' : ''}`} />
-            <span className={`h-[1.5px] w-5 bg-ink transition-transform duration-300 ${open ? '-translate-y-[4.25px] -rotate-45' : ''}`} />
+            <span className={`h-[3px] w-6 bg-ink transition-transform duration-300 ${open ? 'translate-y-[5px] rotate-45' : ''}`} />
+            <span className={`h-[3px] w-6 bg-ink transition-transform duration-300 ${open ? '-translate-y-[5px] -rotate-45' : ''}`} />
           </button>
         </div>
       </header>
 
       {open && (
-        <div id="mobile-menu" className="fixed inset-0 z-40 flex flex-col justify-between bg-paper px-5 pb-10 pt-24 md:hidden">
-          <nav aria-label="Mobile" className="flex flex-col gap-3">
-            {links.map((l, i) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                onClick={close}
-                className="blur-load font-heading text-[40px] tracking-[-0.02em]"
-                style={{ '--delay': `${i * 0.05}s` } as React.CSSProperties}
-              >
-                {l.name}
-              </Link>
-            ))}
-          </nav>
-          <BookCall />
+        <div id="mobile-menu" className="fixed inset-0 z-40 bg-paper pt-16 md:hidden">
+          <div className="frame flex h-full flex-col">
+            <nav aria-label="Mobile" className="flex flex-col">
+              {links.map((l) => (
+                <Link key={l.href} href={l.href} onClick={close} className="band flip title px-5 py-7 !text-[15vw]">{l.name}</Link>
+              ))}
+            </nav>
+            <BookCall className="negative mt-auto px-5 py-8 text-center text-[22px] font-bold" />
+          </div>
         </div>
       )}
     </>

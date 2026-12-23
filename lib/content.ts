@@ -38,15 +38,6 @@ export const SERVICES = [
   },
 ];
 
-export const TEAM = [
-  { name: 'Harshit Tiwari',    role: 'Founder & Strategy', image: '/team/Harshit.png' },
-  { name: 'Vansh Dixit',       role: 'Tech Lead',          image: '/team/Vansh.png' },
-  { name: 'Praneet Kaur',      role: 'Creative Director',  image: '/team/Praneet.png' },
-  { name: 'Amrita Chaurasiya', role: 'Content Strategist', image: '/team/Amrita.png' },
-  { name: 'Vikhyat Chaudhary', role: 'Growth Engineer',    image: '/team/Vikhyat.png' },
-  { name: 'Ansh Verma',        role: 'Full-Stack Dev',     image: '/team/Ansh.png' },
-];
-
 export const CAL_URL = 'https://cal.com/waterplane';
 
 export const STEPS = [

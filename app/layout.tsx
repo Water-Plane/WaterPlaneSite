@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { Abril_Fatface, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/components/layout/NavBar";
 import Footer from "@/components/layout/Footer";
@@ -7,10 +7,11 @@ import { GoogleAnalytics } from '@next/third-parties/google';
 import { cn } from "@/lib/utils";
 import ImageProtection from "@/components/utils/ImageProtection";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif", axes: ["opsz"], adjustFontFallback: false });
+// Fat Didone capitals and a sturdy serif, matching WATER and PLANE in the logo
+const fat = Abril_Fatface({ subsets: ["latin"], weight: "400", variable: "--font-fat" });
+const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif" });
 
-export const viewport = { themeColor: "#faf8f3" };
+export const viewport = { themeColor: "#ffffff" };
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://waterplane.in'),
@@ -38,10 +39,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={cn(inter.variable, serif.variable, "antialiased")}>
+      <body className={cn(fat.variable, serif.variable, "antialiased")}>
         <ImageProtection />
         <NavBar />
-        <main>{children}</main>
+        <main className="frame">{children}</main>
         <Footer />
         <script
           type="application/ld+json"

@@ -1,9 +1,9 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 const links = [
   { name: 'Services', href: '/services' },
   { name: 'Work', href: '/work' },
-  { name: 'About', href: '/about' },
 ];
 
 const social = [
@@ -12,12 +12,15 @@ const social = [
   { name: 'X', href: 'https://x.com/waterplanein' },
 ];
 
-const cls = 'inline-block py-1 transition-colors hover:text-paper';
+const cls = 'decoration-2 underline-offset-[6px] hover:underline';
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-[15px] text-[#b5b1a4]">
-      <div className="wrap flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between">
+    <footer className="frame band mb-3 border-t-2 border-ink text-[17px] md:mb-6">
+      <div className="band p-5 md:p-10">
+        <Image src="/logos/wordmark.svg" alt="WaterPlane" width={1352} height={344} unoptimized className="h-auto w-full" />
+      </div>
+      <div className="flex flex-col gap-5 px-5 py-7 font-semibold md:flex-row md:items-center md:justify-between md:px-10">
         <p>© {new Date().getFullYear()} WaterPlane. Lucknow, India.</p>
         <div className="flex flex-wrap gap-x-10 gap-y-3">
           <nav aria-label="Footer" className="flex gap-6">

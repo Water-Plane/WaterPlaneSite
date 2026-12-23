@@ -1,9 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    // The blog is switched off for now. Temporary redirects keep old links working;
-    // remove this block when the blog returns.
+    // The blog and About page are switched off. Temporary redirects keep old links
+    // working; remove an entry if its page returns.
     async redirects() {
-        return [{ source: '/blogs/:path*', destination: '/', permanent: false }];
+        return [
+            { source: '/blogs/:path*', destination: '/', permanent: false },
+            { source: '/about', destination: '/', permanent: false },
+        ];
     },
     images: {
         remotePatterns: [

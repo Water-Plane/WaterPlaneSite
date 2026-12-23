@@ -15,22 +15,22 @@ export default function ServicesPage() {
   return (
     <>
       <PageIntro title="What we build." lead="Software and AI for growing businesses." />
-      <div className="wrap flex flex-col gap-20 pb-28 md:gap-28 md:pb-40">
-        {SERVICES.map((s) => (
-          <section key={s.id} id={s.id} className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
-            <BlurView><ServiceArt id={s.id} className="aspect-[4/3] rounded-[20px]" /></BlurView>
-            <BlurView delay={0.1}>
-              <h2 className="title">{s.title}</h2>
-              <p className="lead mt-4 max-w-[32ch]">{s.tagline}</p>
-              <ul className="mt-8 border-t border-hairline">
-                {s.stack.map((item) => (
-                  <li key={item} className="border-b border-hairline py-3.5 text-[17px]">{item}</li>
-                ))}
-              </ul>
+      {SERVICES.map((s, i) => (
+        <section key={s.id} id={s.id} className="band cells md:grid-cols-2">
+          <ServiceArt id={s.id} className={`cell min-h-[300px] p-4 md:min-h-[520px] ${i % 2 ? 'negative md:order-2' : ''}`} />
+          <div className="cell flex flex-col justify-between">
+            <BlurView className="pad">
+              <h2 className="title !text-[clamp(2.25rem,4.6vw,4.75rem)]">{s.title}</h2>
+              <p className="lead mt-6 max-w-[32ch]">{s.tagline}</p>
             </BlurView>
-          </section>
-        ))}
-      </div>
+            <ul>
+              {s.stack.map((item) => (
+                <li key={item} className="border-t-2 border-ink px-5 py-4 text-[19px] font-semibold md:px-10">{item}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))}
       <Process />
       <Cta />
     </>

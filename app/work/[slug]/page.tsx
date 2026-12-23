@@ -4,8 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import Testimonials from "@/components/home/Testimonials";
-import { BlurLoad, BlurView, BlurWords } from "@/components/motion/Blur";
 import { FocusIn } from "@/components/motion/ScrollBlur";
+import PageIntro from "@/components/site/PageIntro";
 import { ALL_WORK, CASE_STUDIES, getCaseStudy, getTestimonials } from "@/lib/data";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -31,40 +31,40 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <article>
-      <header className="wrap pb-14 pt-36 md:pb-20 md:pt-48">
-        <BlurWords text={project.title} className="display" />
-        <BlurLoad delay={0.35}><p className="lead mt-5">{project.category}</p></BlurLoad>
-      </header>
+      <PageIntro title={project.title} lead={project.category} />
 
-      <div className="wrap overflow-hidden">
+      <div className="band overflow-hidden">
         <FocusIn>
-          <div className="card relative aspect-[16/10] border border-hairline md:aspect-[16/9]">
-            <Image src={card.image} alt={`${project.title} project`} fill priority sizes="(max-width: 1120px) 100vw, 1072px" className="object-cover object-top" />
+          <div className="relative aspect-[16/10] md:aspect-[2/1]">
+            <Image src={card.image} alt={`${project.title} project`} fill priority sizes="100vw" className="object-cover object-top" />
           </div>
         </FocusIn>
       </div>
 
-      <div className="wrap py-20 md:py-28">
-        <div className="prose prose-lg mx-auto max-w-[660px] prose-headings:font-heading prose-headings:font-medium prose-headings:tracking-[-0.015em] prose-headings:text-ink prose-p:text-[#45423a] prose-strong:font-semibold prose-strong:text-ink prose-li:text-[#45423a] prose-blockquote:border-clay prose-blockquote:font-heading prose-blockquote:font-normal prose-blockquote:not-italic">
+      <div className="band px-5 py-14 md:px-10 md:py-24">
+        <div className="prose prose-lg max-w-[42rem] text-ink prose-headings:font-heading prose-headings:font-normal prose-headings:text-ink prose-h2:text-[2rem] prose-h2:leading-[1.05] prose-strong:font-bold prose-strong:text-ink prose-li:marker:text-ink prose-blockquote:border-l-[6px] prose-blockquote:border-ink prose-blockquote:font-semibold prose-blockquote:not-italic prose-blockquote:text-ink md:ml-[25%]">
           <ReactMarkdown components={{ h3: ({ children }) => <h2>{children}</h2> }}>{project.content}</ReactMarkdown>
         </div>
       </div>
 
       {gallery.length > 0 && (
-        <div className={`wrap grid gap-5 pb-24 md:pb-36 ${gallery.length > 1 ? "md:grid-cols-2" : ""}`}>
+        <div className={`band cells ${gallery.length > 1 ? "md:grid-cols-2" : ""}`}>
           {gallery.map((src, i) => (
-            <BlurView key={src} delay={i * 0.08} className="card relative aspect-[4/3]">
-              <Image src={src} alt={`${project.title}, image ${i + 1}`} fill sizes="(max-width: 768px) 100vw, 536px" className="object-contain p-8" />
-            </BlurView>
+            <div key={src} className="cell relative aspect-[4/3]">
+              <Image src={src} alt={`${project.title}, image ${i + 1}`} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-contain p-8 md:p-12" />
+            </div>
           ))}
         </div>
       )}
 
       <Testimonials quotes={getTestimonials(project)} title="In their words." />
 
-      <nav aria-label="Projects" className="wrap flex flex-wrap items-center justify-between gap-4 py-16">
-        <Link href="/work" className="more">All work</Link>
-        <Link href={`/work/${next.slug}`} className="more">Next: {next.title}</Link>
+      <nav aria-label="Projects" className="cells md:grid-cols-[1fr_2fr]">
+        <Link href="/work" className="cell flip pad flex items-end text-[20px] font-bold">All work</Link>
+        <Link href={`/work/${next.slug}`} className="cell flip pad">
+          <span className="text-[18px] font-bold">Next project</span>
+          <span className="title mt-3 block">{next.title}</span>
+        </Link>
       </nav>
     </article>
   );
