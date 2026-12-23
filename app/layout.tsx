@@ -1,26 +1,16 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import localFont from "next/font/local";
+import { Inter, Newsreader } from "next/font/google";
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
 import NavBar from "@/components/layout/NavBar";
 import Footer from "@/components/layout/Footer";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { cn } from "@/lib/utils";
-import CustomCursor from "@/components/ui/CustomCursor";
-import CursorTrail from "@/components/ui/CursorTrail";
 import ImageProtection from "@/components/utils/ImageProtection";
-import ScrollProgress from "@/components/ui/ScrollProgress";
-import Preloader from "@/components/ui/Preloader";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const clash = localFont({
-  src: "./fonts/ClashDisplay-Variable.woff2",
-  variable: "--font-clash",
-  weight: "200 700",
-});
+const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif", axes: ["opsz"], adjustFontFallback: false });
 
-export const viewport = { themeColor: "#080808" };
+export const viewport = { themeColor: "#faf8f3" };
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://waterplane.in'),
@@ -48,19 +38,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={cn(inter.variable, clash.variable, "bg-site text-cream antialiased font-sans")}>
-        <Preloader />
-        <ScrollProgress />
-        <CustomCursor />
-        <CursorTrail />
+      <body className={cn(inter.variable, serif.variable, "antialiased")}>
         <ImageProtection />
-        <SmoothScroll>
-          <NavBar />
-          <main>
-            {children}
-          </main>
-          <Footer />
-        </SmoothScroll>
+        <NavBar />
+        <main>{children}</main>
+        <Footer />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

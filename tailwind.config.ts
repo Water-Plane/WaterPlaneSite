@@ -17,9 +17,20 @@ const config: Config = {
         extend: {
             fontFamily: {
                 sans: ["var(--font-inter)", "sans-serif"],
-                heading: ["var(--font-clash)", "sans-serif"],
+                heading: ["var(--font-serif)", "Georgia", "serif"],
             },
             colors: {
+                paper: "var(--paper)",
+                foam: "var(--foam)",
+                clay: "var(--clay)",
+                sage: "var(--sage)",
+                sand: "var(--sand)",
+                lilac: "var(--lilac)",
+                ink: "var(--ink)",
+                soft: "var(--soft)",
+                mist: "var(--mist)",
+                brand: "var(--brand)",
+                hairline: "var(--hairline)",
                 border: "hsl(var(--border))",
                 input: "hsl(var(--input))",
                 ring: "hsl(var(--ring))",

@@ -1,138 +1,92 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion } from 'framer-motion';
-import MagneticButton from '@/components/ui/MagneticButton';
-import { CAL_URL, EASE } from '@/lib/content';
+import BookCall from '@/components/site/BookCall';
 
 const links = [
-  { name: 'Work',     href: '/work'     },
   { name: 'Services', href: '/services' },
-  { name: 'About',    href: '/about'    },
+  { name: 'Work', href: '/work' },
+  { name: 'About', href: '/about' },
 ];
 
 export default function NavBar() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  useEffect(close, [pathname]);
 
   useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 50);
-      // hide on scroll down, reveal on scroll up
-      if (y > 400 && y > last + 4) setHidden(true);
-      else if (y < last - 4) setHidden(false);
-      last = y;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => setOpen(false), [pathname]);
-
-  useEffect(() => {
-    document.documentElement.style.overflow = open ? 'hidden' : '';
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    if (!open) return;
+    document.documentElement.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    const wide = window.matchMedia('(min-width: 768px)');
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    wide.addEventListener('change', close);
+    return () => {
+      document.documentElement.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+      wide.removeEventListener('change', close);
+    };
   }, [open]);
 
   return (
     <>
-      <header
-        className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
-        style={{
-          transform: hidden && !open ? 'translateY(-100%)' : 'translateY(0)',
-          backdropFilter: scrolled ? 'blur(12px)' : 'none',
-          WebkitBackdropFilter: scrolled ? 'blur(12px)' : 'none',
-          backgroundColor: scrolled ? 'rgba(8,8,8,0.7)' : 'transparent',
-          borderBottom: scrolled ? '1px solid rgba(240,237,230,0.06)' : '1px solid transparent',
-        }}
-      >
-        <div className="px-6 md:px-8 py-5 flex items-center justify-between">
-          <Link href="/" data-cursor="HOME" aria-label="WaterPlane Home" className="relative z-[70]">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M4 8L10 24L16 12L22 24L28 8" stroke="#f0ede6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+      <header className={`fixed inset-x-0 top-0 z-50 border-b border-black/[0.06] transition-colors duration-300 ${open ? 'bg-paper' : 'bg-[#faf8f3]/80 backdrop-blur-xl backdrop-saturate-150'}`}>
+        <div className="wrap flex h-16 items-center justify-between">
+          <Link href="/" aria-label="WaterPlane home" onClick={close}>
+            <Image src="/logos/wordmark.svg" alt="" width={94} height={24} priority unoptimized />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8" aria-label="Primary">
-            {links.map((link) => {
-              const active = pathname === link.href || pathname.startsWith(link.href + '/');
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={active ? 'page' : undefined}
-                  className={`nav-link text-[11px] uppercase tracking-[0.2em] transition-colors ${active ? 'text-[#f0ede6]' : 'text-[#f0ede6]/60 hover:text-[#f0ede6]'}`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
-            <MagneticButton>
-              <a
-                href={CAL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="BOOK"
-                className="text-[11px] uppercase tracking-[0.2em] px-5 py-2 rounded-full border border-[#f0ede6]/40 text-[#f0ede6] hover:bg-[#f0ede6] hover:text-[#080808] transition-colors"
+          <nav aria-label="Primary" className="hidden items-center gap-8 text-[15px] md:flex">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={pathname.startsWith(l.href) ? 'page' : undefined}
+                className="text-soft transition-colors hover:text-ink aria-[current=page]:text-ink"
               >
-                Book a call →
-              </a>
-            </MagneticButton>
+                {l.name}
+              </Link>
+            ))}
+            <BookCall className="btn !px-4 !py-2 !text-[15px]" />
           </nav>
 
           <button
-            className="md:hidden relative z-[70] w-10 h-10 flex flex-col items-end justify-center gap-[7px]"
+            type="button"
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="-mr-3 flex h-11 w-11 flex-col items-center justify-center gap-[7px] md:hidden"
           >
-            <span className="block h-px bg-[#f0ede6] transition-all duration-300" style={{ width: 28, transform: open ? 'translateY(4px) rotate(45deg)' : 'none' }} />
-            <span className="block h-px bg-[#f0ede6] transition-all duration-300" style={{ width: open ? 28 : 18, transform: open ? 'translateY(-4px) rotate(-45deg)' : 'none' }} />
+            <span className={`h-[1.5px] w-5 bg-ink transition-transform duration-300 ${open ? 'translate-y-[4.25px] rotate-45' : ''}`} />
+            <span className={`h-[1.5px] w-5 bg-ink transition-transform duration-300 ${open ? '-translate-y-[4.25px] -rotate-45' : ''}`} />
           </button>
         </div>
       </header>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="menu"
-            data-lenis-prevent
-            className="fixed inset-0 z-[65] bg-[#080808] flex flex-col justify-between px-6 pt-28 pb-10 md:hidden"
-            initial={{ clipPath: 'inset(0 0 100% 0)' }}
-            animate={{ clipPath: 'inset(0 0 0% 0)' }}
-            exit={{ clipPath: 'inset(0 0 100% 0)' }}
-            transition={{ duration: 0.7, ease: EASE }}
-          >
-            <nav className="flex flex-col gap-2" aria-label="Mobile">
-              {links.map((l, i) => (
-                <div key={l.href} className="overflow-hidden">
-                  <motion.div
-                    initial={{ y: '110%' }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.2 + i * 0.07, ease: EASE }}
-                  >
-                    <Link href={l.href} className="font-heading text-[#f0ede6] flex items-baseline gap-4" style={{ fontSize: 'clamp(2.75rem, 13vw, 5rem)', lineHeight: 1.1 }}>
-                      <span className="text-[11px] font-mono text-[#f0ede6]/30">0{i + 1}</span>
-                      {l.name}
-                    </Link>
-                  </motion.div>
-                </div>
-              ))}
-            </nav>
-            <a href={CAL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center px-8 py-4 bg-[#f0ede6] text-[#080808] text-sm uppercase tracking-[0.2em] font-medium">
-              Book a call →
-            </a>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {open && (
+        <div id="mobile-menu" className="fixed inset-0 z-40 flex flex-col justify-between bg-paper px-5 pb-10 pt-24 md:hidden">
+          <nav aria-label="Mobile" className="flex flex-col gap-3">
+            {links.map((l, i) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                onClick={close}
+                className="blur-load font-heading text-[40px] tracking-[-0.02em]"
+                style={{ '--delay': `${i * 0.05}s` } as React.CSSProperties}
+              >
+                {l.name}
+              </Link>
+            ))}
+          </nav>
+          <BookCall />
+        </div>
+      )}
     </>
   );
 }

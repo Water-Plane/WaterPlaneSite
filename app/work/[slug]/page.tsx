@@ -1,88 +1,71 @@
-import { CASE_STUDIES, getCaseStudy } from "@/lib/data";
-import { notFound } from "next/navigation";
-import Image from "next/image";
-import ReactMarkdown from "react-markdown";
-import CaseHero from "@/components/work/CaseHero";
-import TestimonialScroll from "@/components/work/TestimonialScroll";
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import ReactMarkdown from "react-markdown";
+import Testimonials from "@/components/home/Testimonials";
+import { BlurLoad, BlurView, BlurWords } from "@/components/motion/Blur";
+import { FocusIn } from "@/components/motion/ScrollBlur";
+import { ALL_WORK, CASE_STUDIES, getCaseStudy, getTestimonials } from "@/lib/data";
+
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return CASE_STUDIES.map((c) => ({ slug: c.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
-  const project = getCaseStudy(slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const project = getCaseStudy((await params).slug);
   if (!project) return { title: "Not Found" };
-  return { title: project.title, description: project.category };
+  return { title: project.title, description: `${project.title}: a ${project.category} project by WaterPlane.` };
 }
 
-export default async function CaseStudyPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const project = getCaseStudy(slug);
+export default async function CaseStudyPage({ params }: Props) {
+  const project = getCaseStudy((await params).slug);
   if (!project) notFound();
 
+  const index = ALL_WORK.findIndex((p) => p.slug === project.slug);
+  const card = ALL_WORK[index];
+  const next = ALL_WORK[(index + 1) % ALL_WORK.length];
+  const gallery = Array.from(new Set(project.galleryImages)).filter((src) => src !== card.image);
+
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#080808', color: '#f0ede6' }}>
+    <article>
+      <header className="wrap pb-14 pt-36 md:pb-20 md:pt-48">
+        <BlurWords text={project.title} className="display" />
+        <BlurLoad delay={0.35}><p className="lead mt-5">{project.category}</p></BlurLoad>
+      </header>
 
-      <CaseHero project={{ ...project, hero_image: project.heroImage }} />
-
-      {/* Content */}
-      <section className="py-24 px-8">
-        <div className="max-w-2xl mx-auto">
-          <div className="prose prose-invert prose-lg max-w-none
-              prose-headings:font-heading prose-headings:text-[#f0ede6]
-              prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl
-              prose-p:text-[#f0ede6]/70 prose-p:leading-relaxed
-              prose-strong:text-[#f0ede6]
-              prose-blockquote:border-l-4 prose-blockquote:border-[#f0ede6]/30 prose-blockquote:text-[#f0ede6]/60 prose-blockquote:not-italic
-              prose-li:text-[#f0ede6]/70
-              prose-a:text-[#f0ede6] prose-a:underline">
-            <ReactMarkdown>{project.content}</ReactMarkdown>
+      <div className="wrap overflow-hidden">
+        <FocusIn>
+          <div className="card relative aspect-[16/10] border border-hairline md:aspect-[16/9]">
+            <Image src={card.image} alt={`${project.title} project`} fill priority sizes="(max-width: 1120px) 100vw, 1072px" className="object-cover object-top" />
           </div>
+        </FocusIn>
+      </div>
+
+      <div className="wrap py-20 md:py-28">
+        <div className="prose prose-lg mx-auto max-w-[660px] prose-headings:font-heading prose-headings:font-medium prose-headings:tracking-[-0.015em] prose-headings:text-ink prose-p:text-[#45423a] prose-strong:font-semibold prose-strong:text-ink prose-li:text-[#45423a] prose-blockquote:border-clay prose-blockquote:font-heading prose-blockquote:font-normal prose-blockquote:not-italic">
+          <ReactMarkdown components={{ h3: ({ children }) => <h2>{children}</h2> }}>{project.content}</ReactMarkdown>
         </div>
-      </section>
+      </div>
 
-      {/* Gallery */}
-      {project.galleryImages.length > 0 && (
-        <section className="py-12 px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {project.galleryImages.map((img, i) => (
-              <div
-                key={i}
-                className="relative overflow-hidden group"
-                style={{ aspectRatio: '16/9' }}
-              >
-                <Image
-                  src={img}
-                  alt={`${project.title} gallery ${i + 1}`}
-                  fill
-                  className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                />
-              </div>
-            ))}
-          </div>
-        </section>
+      {gallery.length > 0 && (
+        <div className={`wrap grid gap-5 pb-24 md:pb-36 ${gallery.length > 1 ? "md:grid-cols-2" : ""}`}>
+          {gallery.map((src, i) => (
+            <BlurView key={src} delay={i * 0.08} className="card relative aspect-[4/3]">
+              <Image src={src} alt={`${project.title}, image ${i + 1}`} fill sizes="(max-width: 768px) 100vw, 536px" className="object-contain p-8" />
+            </BlurView>
+          ))}
+        </div>
       )}
 
-      {/* Testimonials */}
-      {project.testimonials.length > 0 && (
-        <TestimonialScroll testimonials={project.testimonials} />
-      )}
+      <Testimonials quotes={getTestimonials(project)} title="In their words." />
 
-      {/* Back link */}
-      <section className="py-16 px-8 border-t" style={{ borderColor: 'rgba(240,237,230,0.1)' }}>
-        <a
-          href="/work"
-          className="text-[11px] font-mono text-[#f0ede6]/40 hover:text-[#f0ede6] transition-colors uppercase tracking-[0.2em]"
-        >
-          ← All Work
-        </a>
-      </section>
-    </div>
+      <nav aria-label="Projects" className="wrap flex flex-wrap items-center justify-between gap-4 py-16">
+        <Link href="/work" className="more">All work</Link>
+        <Link href={`/work/${next.slug}`} className="more">Next: {next.title}</Link>
+      </nav>
+    </article>
   );
 }

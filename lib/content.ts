@@ -2,30 +2,35 @@ export const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
 export const SERVICES = [
   {
+    id: 'web',
     number: '01',
     title: 'Websites and web apps.',
     tagline: 'We build the software. You run your business.',
     stack: ['Business websites', 'Customer portals and SaaS products', 'CRM and ERP systems', 'Online stores'],
   },
   {
+    id: 'ai',
     number: '02',
     title: 'AI and automation.',
     tagline: 'We automate the repetitive work. Your team does the rest.',
     stack: ['AI chatbots', 'WhatsApp business bots', 'Ad automation for Meta', 'Workflow automation with Python'],
   },
   {
+    id: 'tools',
     number: '03',
     title: 'Internal tools.',
     tagline: 'We build the tools. Your team saves hours every week.',
     stack: ['Inventory and data dashboards', 'Desktop apps', 'Cross-platform utilities', 'Admin panels'],
   },
   {
+    id: 'apis',
     number: '04',
     title: 'APIs and integrations.',
     tagline: 'We connect your tools. Your data stays in sync.',
     stack: ['Custom API development', 'Payment gateways (Stripe, Razorpay)', 'CMS integration', 'Secure data pipelines'],
   },
   {
+    id: 'consulting',
     number: '05',
     title: 'Tech consulting.',
     tagline: 'We review your system. You get a clear plan.',

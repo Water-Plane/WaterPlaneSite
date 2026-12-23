@@ -294,3 +294,30 @@ export type CaseStudy = (typeof CASE_STUDIES)[number];
 export function getCaseStudy(slug: string): CaseStudy | undefined {
     return CASE_STUDIES.find((c) => c.slug === slug);
 }
+
+/** Software projects shown on the home page, in order. `image` overrides the cover on cards. */
+const FEATURED: { slug: string; image?: string }[] = [
+    { slug: "72-ai-labs" },
+    { slug: "pukaar" },
+    { slug: "kunal-edits", image: "/images/case-studies/kunal/footer1.png" },
+];
+
+export type WorkCardData = { slug: string; title: string; category: string; image: string };
+
+function toCard(c: CaseStudy): WorkCardData {
+    const image = FEATURED.find((f) => f.slug === c.slug)?.image ?? c.heroImage;
+    return { slug: c.slug, title: c.title, category: c.category, image };
+}
+
+export const FEATURED_WORK = FEATURED.map((f) => toCard(getCaseStudy(f.slug)!));
+
+/** Every project, featured software work first. */
+export const ALL_WORK = [
+    ...FEATURED_WORK,
+    ...CASE_STUDIES.filter((c) => !FEATURED.some((f) => f.slug === c.slug)).map(toCard),
+];
+
+/** Only testimonials with the client's own photo. Entries using stock portraits stay hidden until confirmed. */
+export function getTestimonials(c: CaseStudy) {
+    return c.testimonials.filter((t) => t.image.startsWith("/"));
+}
