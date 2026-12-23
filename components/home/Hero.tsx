@@ -7,7 +7,7 @@ import BookCall from '@/components/site/BookCall';
 export default function Hero() {
   return (
     <section>
-      <div className="band overflow-hidden px-5 pb-12 pt-28 sm:px-8 md:px-10 md:pb-16 md:pt-36 lg:px-14 lg:pb-20 lg:pt-40">
+      <div className="overflow-hidden px-5 pb-12 pt-28 sm:px-8 md:px-10 md:pb-16 md:pt-36 lg:px-14 lg:pb-20 lg:pt-40">
         <FadeAway>
           <div className="grid items-end gap-8 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
             <BlurWords text="Software that grows your business." className="display max-w-[14ch]" />
@@ -23,7 +23,7 @@ export default function Hero() {
           </div>
         </FadeAway>
       </div>
-      <div className="band"><HeroArt /></div>
+      <div className="border border-line"><HeroArt /></div>
     </section>
   );
 }

@@ -16,7 +16,7 @@ export default function ServicesPage() {
     <>
       <PageIntro title="What we do." lead="Web, automation, marketing and content for growing businesses." />
       {SERVICES.map((s, i) => (
-        <section key={s.id} id={s.id} className="band cells -scroll-mt-4 lg:grid-cols-2">
+        <section key={s.id} id={s.id} className="cells -scroll-mt-4 lg:grid-cols-2">
           <ServiceArt
             id={s.id}
             className={`cell h-[240px] p-4 sm:h-[320px] md:h-[380px] lg:h-auto lg:min-h-[480px] lg:p-10 ${i % 2 ? 'negative lg:order-2' : ''}`}

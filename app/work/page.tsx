@@ -13,7 +13,7 @@ export default function WorkPage() {
   return (
     <>
       <PageIntro title="Our work." lead="Projects we have delivered for clients." />
-      <div className="band cells md:grid-cols-2">
+      <div className="cells md:grid-cols-2">
         {ALL_WORK.map((p, i) => (
           <div key={p.slug} className={i === 0 ? 'md:col-span-2' : ''}>
             <WorkCard project={p} wide={i === 0} priority={i === 0} />

@@ -6,7 +6,7 @@ export default function Testimonials({ quotes, title = 'What clients say.' }: { 
   return (
     <section>
       <SectionHead title={title} />
-      <div className="band"><Quotes quotes={quotes} /></div>
+      <Quotes quotes={quotes} />
     </section>
   );
 }

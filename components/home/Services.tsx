@@ -8,7 +8,7 @@ export default function Services() {
   return (
     <section>
       <SectionHead title="Our services." link={{ href: '/services', label: 'All services' }} />
-      <div className="band cells sm:grid-cols-2">
+      <div className="cells sm:grid-cols-2">
         {SERVICES.map((s) => (
           <Link key={s.id} href={`/services#${s.id}`} className="cell flip flex flex-col">
             <ServiceArt id={s.id} className="band h-[240px] lg:h-[320px] xl:h-[380px]" />

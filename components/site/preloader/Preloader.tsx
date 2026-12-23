@@ -2,121 +2,122 @@
 
 import { useEffect, useRef, useState } from 'react';
 import './preloader.css';
-import { drawJet, locate, WINGTIPS, type Pose } from './tejas';
+import { LIFT, REVEAL } from './flight';
 
-const FLIGHT = 1850; // ms until the jet has left through the top
-const LIFT = 1150; // when the overlay starts to clear
-const TOTAL = 2250;
-const TRAIL = 520; // ms of vapour kept behind each wingtip
+const PATIENCE = 1300; // ms to wait for the jet before showing the page without it
+const SWEEP = 'cubic-bezier(0.55, 0.06, 0.3, 1)';
 
-const clamp = (n: number) => Math.min(1, Math.max(0, n));
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const smooth = (t: number) => t * t * (3 - 2 * t);
-
-/** Where the jet is at `ms`: quick in, steady through the middle, away through the top. */
-function poseAt(ms: number, w: number, h: number): Pose {
-  const t = ms / FLIGHT;
-  const c = t - 0.46;
-  const travel = 0.47 + 0.5 * c + 2.3 * c * c * c + Math.max(0, c) ** 3 * 1.6;
-  const settle = smooth(clamp(t / 0.8));
-  const scale = Math.min((h * 0.66) / 13.2, (w * 0.66) / 8.2, 60) * mix(1.14, 0.94, clamp(t));
-  const reach = scale * 9;
-  return {
-    x: w / 2 + Math.sin((1 - settle) * 1.5) * -Math.min(w * 0.09, 110),
-    y: mix(h + reach, -reach, travel),
-    scale,
-    bank: mix(0.44, -0.04, settle),
-    yaw: mix(0.2, 0, settle),
-    elevation: mix(0.82, 1.2, smooth(clamp(t))),
-  };
-}
-
-function drawTrails(ctx: CanvasRenderingContext2D, ms: number, w: number, h: number) {
-  const steps = 26;
-  ctx.lineCap = 'butt'; // round caps would bead where the segments overlap
-  const now = poseAt(ms, w, h);
-  for (const tip of WINGTIPS) {
-    let [px, py] = locate(tip, now);
-    for (let i = 1; i <= steps; i++) {
-      const age = i / steps;
-      const [x, y] = locate(tip, poseAt(ms - age * TRAIL, w, h));
-      ctx.beginPath();
-      ctx.moveTo(px, py);
-      ctx.lineTo(x, y);
-      ctx.strokeStyle = `rgba(15,13,14,${0.34 * (1 - age) ** 1.4})`;
-      ctx.lineWidth = 1 + age * now.scale * 0.09;
-      ctx.stroke();
-      px = x;
-      py = y;
-    }
-  }
-}
-
-/** Once per session, a Tejas climbs through the screen and the page clears in its wake. */
+/**
+ * Once per session a Tejas rolls through the screen and climbs away, and the page
+ * arrives in its wake. The jet is drawn by WebGL in a worker and the reveal is a
+ * compositor animation, so neither waits for the page to finish hydrating.
+ */
 export default function Preloader() {
   const root = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
   const [done, setDone] = useState(false);
 
   useEffect(() => {
+    if (done) return;
     const html = document.documentElement;
-    const ctx = canvas.current?.getContext('2d');
-    if (!html.hasAttribute('data-intro') || !root.current || !canvas.current || !ctx) {
+    const el = root.current, paper = sheet.current;
+    if (!html.hasAttribute('data-intro') || !el || !paper) {
       html.removeAttribute('data-intro');
       setDone(true);
       return;
     }
     clearTimeout((window as { __intro?: number }).__intro);
 
-    const el = root.current;
-    const cv = canvas.current;
-    let raf = 0, w = 0, h = 0, start = 0, skipTimer = 0;
+    let worker: Worker | null = null;
+    let canvas: HTMLCanvasElement;
+    let stop = () => {};
+    let resize = () => {};
+    let revealed = false, ended = false;
+    const timers: number[] = [];
+    const later = (f: () => void, ms: number) => timers.push(window.setTimeout(f, ms));
+    const running: Animation[] = [];
 
-    const size = () => {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      w = el.clientWidth;
-      h = el.clientHeight;
-      cv.width = Math.round(w * dpr);
-      cv.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
     const finish = () => {
+      if (ended) return;
+      ended = true;
       html.removeAttribute('data-intro');
       setDone(true);
     };
     const skip = () => {
-      if (skipTimer) return;
       html.setAttribute('data-intro', 'skip');
-      skipTimer = window.setTimeout(finish, 250);
-    };
-    const frame = (now: number) => {
-      start ||= now;
-      const ms = now - start;
-      if (ms >= TOTAL) return finish();
-      ctx.clearRect(0, 0, w, h);
-      if (ms < FLIGHT + TRAIL) {
-        drawTrails(ctx, ms, w, h);
-        drawJet(ctx, poseAt(ms, w, h));
-      }
-      if (ms > LIFT) {
-        if (html.getAttribute('data-intro') === 'in') html.setAttribute('data-intro', 'out');
-        el.style.setProperty('--wipe', smooth(clamp((ms - LIFT) / (TOTAL - LIFT))).toFixed(4));
-      }
-      raf = requestAnimationFrame(frame);
+      later(finish, 220);
     };
 
-    size();
-    raf = requestAnimationFrame(frame);
-    // Background tabs pause animation frames; never leave the page covered
-    const guard = window.setTimeout(finish, TOTAL + 1500);
-    window.addEventListener('resize', size);
-    window.addEventListener('pointerdown', skip);
-    window.addEventListener('keydown', skip);
+    /** Lift the paper `wait` ms from now; a negative wait joins the motion part-way. */
+    const reveal = (wait: number) => {
+      if (revealed || ended) return;
+      revealed = true;
+      const timing = (duration: number, easing: string): KeyframeAnimationOptions => ({ duration, easing, delay: wait, fill: 'both' });
+      const lift = paper.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(0,-100%,0)' }], timing(LIFT, SWEEP));
+      running.push(lift);
+      const main = document.querySelector('main');
+      if (main) running.push(main.animate([{ transform: 'translate3d(0,72px,0)' }, { transform: 'none' }], timing(LIFT, 'cubic-bezier(0.16, 1, 0.3, 1)')));
+      later(() => html.getAttribute('data-intro') === 'in' && html.setAttribute('data-intro', 'out'), Math.max(0, wait + 120));
+      later(finish, Math.max(0, wait + LIFT + 20));
+    };
+    const started = (epoch: number) => reveal(epoch < 0 ? 0 : REVEAL - (performance.timeOrigin + performance.now() - epoch));
+
+    // The canvas is created here, not in JSX: control of it can only be handed over once
+    const mount = () => {
+      canvas?.remove();
+      canvas = document.createElement('canvas');
+      el.append(canvas);
+    };
+    const box = () => ({ w: el.clientWidth, h: el.clientHeight, dpr: window.devicePixelRatio || 1 });
+
+    const onMainThread = async () => {
+      worker?.terminate();
+      worker = null;
+      try {
+        const { createEngine, fly } = await import('./engine');
+        if (ended || revealed) return;
+        mount();
+        const engine = createEngine(canvas);
+        if (!engine) return reveal(0);
+        resize = () => { const b = box(); engine.size(b.w, b.h, b.dpr); };
+        resize();
+        const halt = fly(engine, started);
+        stop = () => { halt(); engine.free(); };
+      } catch {
+        reveal(0);
+      }
+    };
+
+    try {
+      mount();
+      const surface = canvas!.transferControlToOffscreen();
+      worker = new Worker(new URL('./worker.ts', import.meta.url));
+      worker.onmessage = ({ data }) => (data ? started(data) : onMainThread());
+      worker.onerror = onMainThread;
+      worker.postMessage({ canvas: surface, ...box() }, [surface]);
+      resize = () => worker?.postMessage(box());
+    } catch {
+      onMainThread();
+    }
+    later(() => {
+      if (revealed) return;
+      stop();
+      worker?.terminate();
+      reveal(0);
+    }, PATIENCE);
+
+    const onResize = () => resize();
+    window.addEventListener('resize', onResize);
+    window.addEventListener('pointerdown', skip, { once: true });
+    window.addEventListener('keydown', skip, { once: true });
     return () => {
-      cancelAnimationFrame(raf);
-      clearTimeout(guard);
-      clearTimeout(skipTimer);
-      window.removeEventListener('resize', size);
+      ended = true;
+      stop();
+      worker?.terminate();
+      canvas?.remove();
+      timers.forEach(clearTimeout);
+      running.forEach((a) => a.cancel());
+      window.removeEventListener('resize', onResize);
       window.removeEventListener('pointerdown', skip);
       window.removeEventListener('keydown', skip);
     };
@@ -126,12 +127,10 @@ export default function Preloader() {
 
   return (
     <div ref={root} className="intro" aria-hidden>
-      <div className="intro-haze" />
-      <div className="intro-paper">
+      <div ref={sheet} className="intro-paper">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/logos/wordmark.svg" alt="" width={136} height={35} />
       </div>
-      <canvas ref={canvas} />
     </div>
   );
 }

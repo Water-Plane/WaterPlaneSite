@@ -65,13 +65,14 @@
 }
 
 @layer components {
-  /* Page column with a hairline on each side; everything aligns to it */
-  .frame { @apply mx-auto w-[calc(100%-1.5rem)] max-w-[1440px] border-x border-line md:w-[calc(100%-3rem)]; }
+  /* Page column; everything aligns to it. Open areas carry no lines, only boxes do. */
+  .frame { @apply mx-auto w-[calc(100%-1.5rem)] max-w-[1440px] md:w-[calc(100%-3rem)]; }
   .band { @apply border-b border-line; }
   .pad { @apply px-5 py-12 sm:px-8 md:px-10 md:py-16 lg:px-14 lg:py-20; }
 
   /* Cells share hairlines: the 1px gap shows the line colour behind */
-  .cells { @apply grid gap-px bg-line; }
+  .cells { @apply grid gap-px border border-line bg-line; }
+  .cells + .cells { border-top: 0; }
   .cell { @apply min-w-0 bg-paper text-ink; }
 
   .negative {

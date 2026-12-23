@@ -7,7 +7,7 @@ export default function Process() {
   return (
     <section>
       <SectionHead title="Four steps. No surprises." />
-      <ol className="band cells sm:grid-cols-2 xl:grid-cols-4">
+      <ol className="cells sm:grid-cols-2 xl:grid-cols-4">
         {STEPS.map((s, i) => (
           <li key={s.title} className="cell px-5 py-8 sm:px-8 md:px-10 md:py-10 lg:pl-14 lg:pr-8 xl:py-12">
             <BlurView delay={i * 0.08} className="flex items-start gap-6 sm:flex-col">
