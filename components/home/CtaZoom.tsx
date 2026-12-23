@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import MagneticButton from '@/components/ui/MagneticButton';
-import { CAL_URL } from '@/lib/content';
+import { CONTACT_URL } from '@/lib/content';
 
 /** Sticky "iris" reveal: a cream disc expands from the centre to flood the screen while the CTA zooms in. */
 export default function CtaZoom() {
@@ -31,7 +31,7 @@ export default function CtaZoom() {
           </h2>
           <MagneticButton>
             <a
-              href={CAL_URL}
+              href={CONTACT_URL}
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="BOOK"

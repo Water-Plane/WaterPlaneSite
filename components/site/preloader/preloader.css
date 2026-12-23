@@ -1,0 +1,25 @@
+.intro { display: none; }
+
+html[data-intro] { overflow: hidden; scrollbar-gutter: stable; }
+html[data-intro] .intro { display: block; position: fixed; inset: 0; z-index: 1000; transition: opacity 0.25s ease; }
+html[data-intro='skip'] .intro { opacity: 0; pointer-events: none; }
+html[data-intro='out'] .intro { pointer-events: none; }
+
+/* The page's own entrance waits until the overlay starts to lift */
+html[data-intro='in'] .blur-load { animation-play-state: paused !important; }
+
+/* --wipe runs 0 to 1: a soft edge climbs the screen, blur trailing just below the paper */
+.intro-paper, .intro-haze { position: absolute; inset: 0; --edge: calc(var(--wipe, 0) * 160%); }
+.intro-paper {
+  background: #fff;
+  -webkit-mask-image: linear-gradient(to top, transparent calc(var(--edge) - 45%), #000 var(--edge));
+  mask-image: linear-gradient(to top, transparent calc(var(--edge) - 45%), #000 var(--edge));
+}
+.intro-haze {
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(to top, transparent calc(var(--edge) - 60%), #000 calc(var(--edge) - 20%));
+  mask-image: linear-gradient(to top, transparent calc(var(--edge) - 60%), #000 calc(var(--edge) - 20%));
+}
+.intro-paper img { position: absolute; left: 50%; bottom: max(6vh, 20px); width: clamp(96px, 11vw, 136px); height: auto; transform: translateX(-50%); }
+.intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

@@ -35,23 +35,23 @@ export default async function CaseStudyPage({ params }: Props) {
 
       <div className="band overflow-hidden">
         <FocusIn>
-          <div className="relative aspect-[16/10] md:aspect-[2/1]">
-            <Image src={card.image} alt={`${project.title} project`} fill priority sizes="100vw" className="object-cover object-top" />
+          <div className="relative aspect-[16/9] lg:aspect-[2/1]">
+            <Image src={card.image} alt={`${project.title} project`} fill priority sizes="(max-width: 1440px) 100vw, 1440px" className="object-cover object-top" />
           </div>
         </FocusIn>
       </div>
 
-      <div className="band px-5 py-14 md:px-10 md:py-24">
-        <div className="prose prose-lg max-w-[42rem] text-ink prose-headings:font-heading prose-headings:font-normal prose-headings:text-ink prose-h2:text-[2rem] prose-h2:leading-[1.05] prose-strong:font-bold prose-strong:text-ink prose-li:marker:text-ink prose-blockquote:border-l-[6px] prose-blockquote:border-ink prose-blockquote:font-semibold prose-blockquote:not-italic prose-blockquote:text-ink md:ml-[25%]">
-          <ReactMarkdown components={{ h3: ({ children }) => <h2>{children}</h2> }}>{project.content}</ReactMarkdown>
+      <div className="band px-5 py-12 sm:px-8 md:px-10 md:py-20 lg:px-14 lg:py-24">
+        <div className="prose mx-auto max-w-[42rem] text-[17px] leading-[1.7] text-ink prose-headings:font-heading prose-headings:font-semibold prose-headings:text-ink prose-h2:mb-4 prose-h2:mt-12 prose-h2:text-[1.5rem] prose-h2:leading-[1.2] prose-h2:tracking-[-0.018em] prose-strong:font-semibold prose-strong:text-ink prose-li:marker:text-soft prose-blockquote:border-l-2 prose-blockquote:border-ink prose-blockquote:font-normal prose-blockquote:not-italic prose-blockquote:text-ink md:text-[18px] md:prose-h2:text-[1.75rem] [&>h2:first-child]:mt-0 [&_blockquote_p]:before:!content-none [&_blockquote_p]:after:!content-none">
+          <ReactMarkdown components={{ h3: ({ children }) => <h2>{children}</h2> }}>{project.content.replace(/^### \d+\. /gm, "### ")}</ReactMarkdown>
         </div>
       </div>
 
       {gallery.length > 0 && (
         <div className={`band cells ${gallery.length > 1 ? "md:grid-cols-2" : ""}`}>
           {gallery.map((src, i) => (
-            <div key={src} className="cell relative aspect-[4/3]">
-              <Image src={src} alt={`${project.title}, image ${i + 1}`} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-contain p-8 md:p-12" />
+            <div key={src} className={`cell relative ${gallery.length > 1 ? "aspect-[4/3]" : "aspect-[4/3] md:aspect-[2/1]"}`}>
+              <Image src={src} alt={`${project.title}, image ${i + 1}`} fill sizes={gallery.length > 1 ? "(max-width: 767px) 100vw, 50vw" : "100vw"} className="object-contain p-6 sm:p-10 lg:p-14" />
             </div>
           ))}
         </div>
@@ -59,11 +59,11 @@ export default async function CaseStudyPage({ params }: Props) {
 
       <Testimonials quotes={getTestimonials(project)} title="In their words." />
 
-      <nav aria-label="Projects" className="cells md:grid-cols-[1fr_2fr]">
-        <Link href="/work" className="cell flip pad flex items-end text-[20px] font-bold">All work</Link>
-        <Link href={`/work/${next.slug}`} className="cell flip pad">
-          <span className="text-[18px] font-bold">Next project</span>
-          <span className="title mt-3 block">{next.title}</span>
+      <nav aria-label="Projects" className="cells grid-cols-[auto_1fr]">
+        <Link href="/work" className="cell flip flex items-center px-5 py-8 text-[16px] font-medium sm:px-8 md:px-10 md:py-10 lg:px-14">All work</Link>
+        <Link href={`/work/${next.slug}`} className="cell flip px-5 py-8 text-right sm:px-8 md:px-10 md:py-10 lg:px-14">
+          <span className="block text-[15px] text-soft">Next project</span>
+          <span className="subtitle mt-1 block font-heading font-semibold">{next.title}</span>
         </Link>
       </nav>
     </article>

@@ -3,16 +3,17 @@
 @tailwind utilities;
 
 :root {
-  /* Taken from the logo: black, white, nothing between */
+  /* Black and white from the logo; --line is the quiet rule between cells */
   --ink: #0f0d0e;
   --paper: #ffffff;
-  --soft: #565152;
-  --rule: 2px;
+  --soft: #5a5556;
+  --line: #cdc9ca;
+  --wash: #f5f4f4;
 
   /* shadcn compat */
   --background: 0 0% 100%;
   --foreground: 240 3% 12%;
-  --card: 240 11% 96%;
+  --card: 0 5% 96%;
   --card-foreground: 240 3% 12%;
   --popover: 0 0% 100%;
   --popover-foreground: 240 3% 12%;
@@ -49,7 +50,7 @@
 
   h1, h2, h3 {
     @apply font-heading;
-    font-weight: 400;
+    font-weight: 600;
     text-wrap: balance;
   }
 
@@ -64,83 +65,67 @@
 }
 
 @layer components {
-  /* The page sits inside one ruled frame, like the wordmark */
-  .frame {
-    @apply mx-3 border-x-2 border-ink md:mx-6;
-  }
-  .band { @apply border-b-2 border-ink; }
-  .pad { @apply px-5 py-10 md:px-10 md:py-14; }
+  /* Page column with a hairline on each side; everything aligns to it */
+  .frame { @apply mx-auto w-[calc(100%-1.5rem)] max-w-[1440px] border-x border-line md:w-[calc(100%-3rem)]; }
+  .band { @apply border-b border-line; }
+  .pad { @apply px-5 py-12 sm:px-8 md:px-10 md:py-16 lg:px-14 lg:py-20; }
 
-  /* Cells share their borders: the 2px gap shows the ink behind */
-  .cells { @apply grid gap-[2px] bg-ink; }
-  .cell { @apply bg-paper text-ink; }
+  /* Cells share hairlines: the 1px gap shows the line colour behind */
+  .cells { @apply grid gap-px bg-line; }
+  .cell { @apply min-w-0 bg-paper text-ink; }
 
-  .negative, .flip:hover, .flip:focus-visible {
+  .negative {
     --ink: #ffffff;
     --paper: #0f0d0e;
-    --soft: #c4bfc0;
+    --soft: #bdb8b9;
+    --line: #3b3738;
+    --wash: #1d1a1b;
     background-color: var(--paper);
     color: var(--ink);
   }
+  /* Quiet hover for linked cells */
+  .flip { transition: background-color 0.3s; }
+  .flip:hover { --paper: var(--wash); background-color: var(--wash); }
 
   .display {
-    @apply font-heading uppercase;
-    font-size: clamp(2.75rem, 12vw, 13rem);
-    line-height: 0.9;
-    letter-spacing: -0.01em;
+    font-size: clamp(2.5rem, 6.2vw, 5.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.028em;
   }
   .title {
-    @apply font-heading uppercase;
-    font-size: clamp(2.25rem, 6.4vw, 6.5rem);
-    line-height: 0.94;
-    letter-spacing: -0.005em;
+    font-size: clamp(1.875rem, 3.6vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.022em;
   }
   .subtitle {
-    @apply font-heading;
-    font-size: clamp(1.625rem, 2.7vw, 2.5rem);
-    line-height: 1.05;
+    font-size: clamp(1.375rem, 1.9vw, 1.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.014em;
   }
   .statement {
-    @apply font-heading;
-    font-size: clamp(1.875rem, 4.6vw, 4.5rem);
-    line-height: 1.08;
+    @apply font-heading font-semibold;
+    font-size: clamp(1.625rem, 3.2vw, 2.875rem);
+    line-height: 1.22;
+    letter-spacing: -0.02em;
   }
   .lead {
-    font-size: clamp(1.1875rem, 1.6vw, 1.4375rem);
-    line-height: 1.42;
-  }
-
-  /* The PLANE plate */
-  .plate {
-    @apply inline-block rounded-[4px] border-2 border-ink bg-paper font-bold uppercase text-ink;
-    letter-spacing: 0.32em;
-    padding: 0.5em 0.68em 0.5em 1em;
-    line-height: 1.2;
+    @apply text-soft;
+    font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+    line-height: 1.55;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center rounded-[4px] border-2 border-ink bg-ink px-7 py-4 text-[17px] font-bold text-paper;
-    transition: background-color 0.15s, color 0.15s;
+    @apply inline-flex min-h-12 items-center justify-center rounded-[2px] border border-ink bg-ink px-7 py-3 text-[16px] font-medium text-paper;
+    transition: background-color 0.25s, color 0.25s;
   }
   .btn:hover { @apply bg-paper text-ink; }
 
   .more {
-    @apply text-[17px] font-bold underline decoration-2 underline-offset-[6px];
+    @apply inline-block py-2 text-[16px] font-medium underline decoration-line decoration-1 underline-offset-[6px];
+    transition: text-decoration-color 0.25s;
   }
-  .more:hover { @apply bg-ink text-paper no-underline; box-shadow: 0 0 0 6px var(--ink); }
-
-  /* Two-storey headline with a plate across the seam. --w is each line's width in em. */
-  .lockup { container-type: inline-size; @apply font-heading uppercase; }
-  .lockup-line { display: block; white-space: nowrap; line-height: 0.86; font-size: calc(99cqw / var(--w)); }
-  @media (max-width: 767px) { .lockup-line { line-height: 1; } }
-  .lockup-plate { display: flex; justify-content: center; position: relative; z-index: 1; height: 0; align-items: center; }
-  .lockup-plate > * { font-family: var(--font-serif), Georgia, serif; font-size: clamp(0.8rem, 2.7cqw, 2.5rem); white-space: nowrap; }
+  .more:hover { text-decoration-color: currentColor; }
 }
-
-/* Resting state of moving illustration parts; also what reduced motion shows */
-.art .fly { offset-path: path('M215 250 C330 120 470 90 560 150 C640 205 590 290 520 262 C450 232 520 110 650 92 C740 80 815 96 880 122'); offset-distance: 100%; }
-.art .click { transform: translate(172px, 126px); }
-.art .pulse { stroke-dasharray: 0.07 3; stroke-dashoffset: 0.08; }
 
 /* ─── Blur motion ───────────────────────────────────────────
    Hidden states only apply when scripts run and motion is welcome,
@@ -159,9 +144,6 @@
 
   .blur-load { animation: blur-in 1.1s var(--ease) var(--delay, 0s) both; }
 
-  @keyframes stamp { from { opacity: 0; filter: blur(12px); transform: scale(1.5); } }
-  .stamp { animation: stamp 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) var(--delay, 0s) both; }
-
   @media (scripting: enabled) {
     .blur-view {
       opacity: 0;
@@ -173,40 +155,7 @@
     .blur-view[data-in] { opacity: 1; filter: none; transform: none; }
   }
 
-  /* Illustrations: strokes draw, shapes pop, then a few parts keep moving */
-  @keyframes draw { from { stroke-dashoffset: 1.02; fill-opacity: 0; } 60% { fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
-  @keyframes appear { from { opacity: 0; } }
-  @keyframes pop { from { opacity: 0; transform: scale(0.5) rotate(-8deg); } }
-  @keyframes grow { from { transform: scaleY(0); } }
-  @keyframes drift { to { transform: translateX(var(--shift)); } }
-  @keyframes bob { 0%, 100% { transform: translateY(-5px) rotate(-1.6deg); } 50% { transform: translateY(7px) rotate(1.8deg); } }
-  @keyframes fly { 0% { offset-distance: 0%; opacity: 0; } 6% { opacity: 1; } 70%, 92% { offset-distance: 100%; opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
-  @keyframes pulse { 0% { stroke-dashoffset: 0.08; } 55%, 100% { stroke-dashoffset: -1.1; } }
-  @keyframes type { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-9px); } }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @keyframes needle { 0%, 100% { transform: rotate(-24deg); } 40% { transform: rotate(38deg); } 65% { transform: rotate(8deg); } }
-  @keyframes click { 0%, 100% { transform: translate(322px, 190px); } 35%, 60% { transform: translate(172px, 126px); } 45% { transform: translate(172px, 126px) scale(0.82); } }
-  @keyframes march { to { stroke-dashoffset: -30; } }
-
-  @media (scripting: enabled) {
-    .art:not([data-in]) :is(.draw, .pop, .fade, .grow) { opacity: 0; }
-  }
-  .art[data-in] .draw { stroke-dasharray: 1 2; animation: draw 1.4s cubic-bezier(0.6, 0, 0.2, 1) var(--d, 0s) both, appear 0.01s var(--d, 0s) both; }
-  .art[data-in] .fade { animation: appear 1s ease var(--d, 0s) both; }
-  .art[data-in] .pop { transform-box: fill-box; transform-origin: center; animation: pop 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d, 0s) both; }
-  .art[data-in] .grow { transform-box: fill-box; transform-origin: bottom; animation: grow 0.9s var(--ease) var(--d, 0s) both; }
-  .art .drift { animation: drift var(--t) linear infinite; }
-  .art .bob { transform-box: fill-box; transform-origin: 50% 100%; animation: bob 6s ease-in-out infinite; }
-  .art .fly { animation: fly 9s cubic-bezier(0.45, 0.05, 0.4, 1) 0.6s infinite backwards; }
-  .art .pulse { animation: pulse 3.6s ease-in-out var(--d, 0s) infinite; }
-  .art .type { animation: type 1.5s ease-in-out var(--d, 0s) infinite; }
-  .art .spin { transform-box: fill-box; transform-origin: center; animation: spin 14s linear infinite; }
-  .art .needle { transform-box: fill-box; transform-origin: center; animation: needle 6s ease-in-out infinite; }
-  .art .click { animation: click 6s var(--ease) infinite; }
-  .art .route { animation: march 2.4s linear infinite; }
-  .art:not([data-live]) :is(.drift, .bob, .fly, .pulse, .type, .spin, .needle, .click, .route) { animation-play-state: paused !important; }
-
-  .tone { transition: filter 0.4s; }
+  .tone { transition: filter 0.6s; }
 }
 
 /* Work is printed in black and white, and shows its colours on hover */
@@ -219,7 +168,7 @@
 ::selection { background-color: var(--ink); color: var(--paper); }
 
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
-.cell:focus-visible { outline-offset: -9px; }
+.cell:focus-visible { outline-offset: -6px; }

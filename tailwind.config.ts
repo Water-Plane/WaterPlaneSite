@@ -16,13 +16,15 @@ const config: Config = {
         },
         extend: {
             fontFamily: {
-                sans: ["var(--font-serif)", "Georgia", "serif"],
-                heading: ["var(--font-fat)", "Didot", "Georgia", "serif"],
+                sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+                heading: ["var(--font-serif)", "Georgia", "serif"],
             },
             colors: {
                 paper: "var(--paper)",
                 ink: "var(--ink)",
                 soft: "var(--soft)",
+                line: "var(--line)",
+                wash: "var(--wash)",
                 border: "hsl(var(--border))",
                 input: "hsl(var(--input))",
                 ring: "hsl(var(--ring))",

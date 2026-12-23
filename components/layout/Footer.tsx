@@ -12,11 +12,11 @@ const social = [
   { name: 'X', href: 'https://x.com/waterplanein' },
 ];
 
-const cls = 'decoration-2 underline-offset-[6px] hover:underline';
+const cls = 'decoration-1 underline-offset-[6px] hover:underline';
 
 export default function Footer() {
   return (
-    <footer className="frame band mb-3 border-t-2 border-ink text-[17px] md:mb-6">
+    <footer className="frame band mb-3 border-t border-line text-[17px] md:mb-6">
       <div className="band p-5 md:p-10">
         <Image src="/logos/wordmark.svg" alt="WaterPlane" width={1352} height={344} unoptimized className="h-auto w-full" />
       </div>

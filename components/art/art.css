@@ -1,0 +1,38 @@
+/* Resting state of moving illustration parts; also what reduced motion shows */
+.art .fly { offset-path: path('M190 230 C300 110 460 36 556 70 C618 94 606 146 558 142 C502 136 520 62 640 48 C760 36 880 70 960 120'); offset-distance: 72%; }
+.art .click { transform: translate(148px, 108px); }
+.art .scrub { transform: translateX(176px); }
+.art .pulse { stroke-dasharray: 0.07 3; stroke-dashoffset: 0.08; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Illustrations: strokes draw, shapes pop, then a few parts keep moving */
+  @keyframes draw { from { stroke-dashoffset: 1.02; fill-opacity: 0; } 60% { fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
+  @keyframes appear { from { opacity: 0; } }
+  @keyframes pop { from { opacity: 0; transform: scale(0.96); } }
+  @keyframes grow { from { transform: scaleY(0); } }
+  @keyframes drift { to { transform: translateX(var(--shift)); } }
+  @keyframes bob { 0%, 100% { transform: translateY(-2px) rotate(-0.5deg); } 50% { transform: translateY(3px) rotate(0.5deg); } }
+  @keyframes fly { 0% { offset-distance: 0%; opacity: 0; } 7% { opacity: 1; } 90% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+  @keyframes pulse { 0% { stroke-dashoffset: 0.08; } 55%, 100% { stroke-dashoffset: -1.1; } }
+  @keyframes type { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-5px); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes click { 0%, 8%, 100% { transform: translate(274px, 178px); } 40%, 65% { transform: translate(148px, 108px); } 52% { transform: translate(148px, 108px) scale(0.92); } }
+  @keyframes scrub { 0%, 4% { transform: translateX(84px); } 90%, 100% { transform: translateX(316px); } }
+
+  @media (scripting: enabled) {
+    .art:not([data-in]) :is(.draw, .pop, .fade, .grow) { opacity: 0; }
+  }
+  .art[data-in] .draw { stroke-dasharray: 1 2; animation: draw 1.4s cubic-bezier(0.6, 0, 0.2, 1) var(--d, 0s) both, appear 0.01s var(--d, 0s) both; }
+  .art[data-in] .fade { animation: appear 1s ease var(--d, 0s) both; }
+  .art[data-in] .pop { transform-box: fill-box; transform-origin: center; animation: pop 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both; }
+  .art[data-in] .grow { transform-box: fill-box; transform-origin: bottom; animation: grow 0.9s var(--ease) var(--d, 0s) both; }
+  .art .drift { animation: drift var(--t) linear infinite; }
+  .art .bob { transform-box: fill-box; transform-origin: 50% 100%; animation: bob 7s ease-in-out infinite; }
+  .art .fly { animation: fly 13s cubic-bezier(0.4, 0.2, 0.6, 0.8) 0.8s infinite backwards; }
+  .art .pulse { animation: pulse 4.6s ease-in-out var(--d, 0s) infinite; }
+  .art .type { animation: type 2.2s ease-in-out var(--d, 0s) infinite; }
+  .art .spin { transform-box: fill-box; transform-origin: center; animation: spin 28s linear infinite; }
+  .art .click { animation: click 8s ease-in-out infinite; }
+  .art .scrub { animation: scrub 9s linear infinite alternate; }
+  .art:not([data-live]) :is(.drift, .bob, .fly, .pulse, .type, .spin, .click, .scrub) { animation-play-state: paused !important; }
+}

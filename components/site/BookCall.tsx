@@ -1,9 +1,5 @@
-import { CAL_URL } from '@/lib/content';
+import { CONTACT_URL } from '@/lib/content';
 
-export default function BookCall({ className = 'btn' }: { className?: string }) {
-  return (
-    <a href={CAL_URL} target="_blank" rel="noopener noreferrer" className={className}>
-      Book a call
-    </a>
-  );
+export default function BookCall({ className = 'btn', children = 'Email us' }: { className?: string; children?: React.ReactNode }) {
+  return <a href={CONTACT_URL} className={className}>{children}</a>;
 }

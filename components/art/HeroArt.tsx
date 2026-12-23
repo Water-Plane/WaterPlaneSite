@@ -5,44 +5,52 @@ import { at } from './at';
 function wave(y: number, amp: number, period: number) {
   let d = `M${-period} ${y}`;
   for (let x = -period; x < 1120 + period; x += period) {
-    d += ` C${x + period * 0.28} ${y - amp} ${x + period * 0.42} ${y - amp} ${x + period / 2} ${y}`;
-    d += ` S${x + period * 0.78} ${y + amp} ${x + period} ${y}`;
+    d += ` C${x + period * 0.18} ${y - amp} ${x + period * 0.32} ${y - amp} ${x + period / 2} ${y}`;
+    d += ` S${x + period * 0.82} ${y + amp} ${x + period} ${y}`;
   }
-  return `${d} V520 H${-period} Z`;
+  return `${d} V440 H${-period} Z`;
 }
 
-const FLIGHT = 'M215 250 C330 120 470 90 560 150 C640 205 590 290 520 262 C450 232 520 110 650 92 C740 80 815 96 880 122';
+// Keep in step with the offset-path in art.css
+const FLIGHT = 'M190 230 C300 110 460 36 556 70 C618 94 606 146 558 142 C502 136 520 62 640 48 C760 36 880 70 960 120';
 
-/** A web page sails across the water while a paper plane loops overhead. */
+const drift = (shift: number, seconds: number) => ({ '--shift': `${shift}px`, '--t': `${seconds}s` }) as React.CSSProperties;
+
+/**
+ * A web page sails across the water while a paper plane loops overhead.
+ * The page, sun and loop stay within x 350-770, the part visible on narrow screens.
+ */
 export default function HeroArt() {
   return (
-    <Art viewBox="0 0 1120 480" slice className="h-[380px] w-full md:aspect-[1120/480] md:h-auto">
-      <circle className="pop" style={at(0.1)} cx="790" cy="215" r="110" fill="var(--lines)" stroke="none" />
+    <Art viewBox="0 0 1120 420" slice strokeWidth={1.5} className="h-[300px] w-full sm:h-[340px] md:aspect-[1120/420] md:h-auto">
+      <circle className="pop" style={at(0.1)} cx="706" cy="204" r="54" fill="var(--lines)" />
 
-      <path className="fade" style={at(1.2)} d={FLIGHT} strokeDasharray="10 9" />
+      <path className="fade" style={at(0.9)} d={FLIGHT} strokeWidth="1.2" strokeDasharray="4 6" />
       <g className="fly">
-        <path d="M44 0 L-32 -31 L-16 0 L-32 31 Z" fill="var(--paper)" />
-        <path d="M-16 0 L44 0 L-32 31 Z" fill="var(--ink)" />
+        <path d="M22 0 L-16 -14 L-8 0 L-16 14 Z" fill="var(--paper)" />
+        <path d="M-8 0 H22 L-16 14 Z" fill="var(--hatch)" />
       </g>
 
-      <path className="drift" style={{ '--shift': '320px', '--t': '16s' } as React.CSSProperties} d={wave(350, 26, 320)} fill="var(--light)" />
+      <path className="drift" style={drift(320, 24)} d={wave(306, 11, 320)} fill="var(--light)" />
 
       <g className="bob">
-        <path className="draw" pathLength={1} style={at(0.2)} d="M400 376 V200 H664 V376 Z" fill="var(--paper)" />
-        <path className="pop" style={at(0.6)} d="M400 200 H664 V236 H400 Z" fill="var(--ink)" />
-        <g fill="var(--paper)" stroke="none">
-          <rect className="pop" style={at(0.8)} x="414" y="212" width="12" height="12" />
-          <rect className="pop" style={at(0.88)} x="434" y="212" width="12" height="12" />
-          <rect className="pop" style={at(0.96)} x="454" y="212" width="12" height="12" />
+        <path className="draw" pathLength={1} style={at(0.2)} d="M424 350 V160 H640 V350 Z" fill="var(--paper)" />
+        <path className="draw" pathLength={1} style={at(0.5)} d="M424 184 H640" />
+        <g strokeWidth="1.2">
+          <rect className="pop" style={at(0.7)} x="434" y="168" width="8" height="8" />
+          <rect className="pop" style={at(0.76)} x="448" y="168" width="8" height="8" />
+          <rect className="pop" style={at(0.82)} x="462" y="168" width="8" height="8" />
         </g>
-        <rect className="pop" style={at(1)} x="424" y="260" width="104" height="72" fill="var(--hatch)" />
-        <path className="draw" pathLength={1} style={at(1.1)} d="M548 264 H640" strokeWidth="8" />
-        <path className="draw" pathLength={1} style={at(1.2)} d="M548 286 H616" />
-        <rect className="pop" style={at(1.35)} x="548" y="306" width="68" height="26" fill="var(--ink)" />
+        <rect className="pop" style={at(0.9)} x="442" y="202" width="88" height="62" fill="var(--hatch)" />
+        <path className="draw" pathLength={1} style={at(1)} d="M548 205 H622" strokeWidth="3" />
+        <path className="draw" pathLength={1} style={at(1.1)} d="M548 221 H622" />
+        <path className="draw" pathLength={1} style={at(1.2)} d="M548 233 H602" />
+        <rect className="pop" style={at(1.3)} x="548" y="248" width="44" height="16" fill="var(--ink)" />
+        <path className="draw" pathLength={1} style={at(1.4)} d="M442 280 H622" />
       </g>
 
-      <path className="drift" style={{ '--shift': '280px', '--t': '12s' } as React.CSSProperties} d={wave(378, 22, 280)} fill="var(--dense)" />
-      <path className="drift" style={{ '--shift': '360px', '--t': '10s' } as React.CSSProperties} d={wave(420, 24, 360)} fill="var(--ink)" stroke="var(--paper)" />
+      <path className="drift" style={drift(280, 20)} d={wave(330, 10, 280)} fill="var(--lines)" />
+      <path className="drift" style={drift(360, 17)} d={wave(366, 11, 360)} fill="var(--dense)" />
     </Art>
   );
 }
