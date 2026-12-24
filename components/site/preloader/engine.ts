@@ -3,8 +3,10 @@ import { buildTejas, leading, STRIDE, TIP, trailing } from './mesh';
 import { AIR_FS, AIR_VS, JET_FS, JET_VS } from './shaders';
 
 const TRAIL = 40; // samples per wingtip
-const TRAIL_MS = 460;
-const MAX_PIXELS = 2.6e6;
+const TRAIL_MS = 340;
+const MAX_PIXELS = 2.2e6;
+const SMOOTH = 18; // ms a frame to aim for, counting the wait for the GPU
+const TOO_SLOW = 36; // ms a frame at the lowest resolution: not worth watching
 
 type Canvas = HTMLCanvasElement | OffscreenCanvas;
 export interface Engine {
@@ -12,8 +14,8 @@ export interface Engine {
   draw(ms: number): void;
   /** Lower the resolution one step, for devices that can't keep up. */
   ease(): void;
-  /** Compile and upload everything ahead of the first frame; returns what one frame costs in ms. */
-  warm(): number;
+  /** Get everything ready ahead of the first frame and pick a resolution; false if even the lowest would stutter. */
+  warm(): boolean;
   free(): void;
 }
 
@@ -42,7 +44,7 @@ export function createEngine(canvas: Canvas): Engine | null {
   const linked = (p: WebGLProgram) => {
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'link');
     const u = (n: string) => gl.getUniformLocation(p, n);
-    return { p, view: u('uView'), pos: u('uPos'), rot: u('uRot'), fx: u('uFx') };
+    return { p, view: u('uView'), pos: u('uPos'), rot: u('uRot'), fx: u('uFx'), el: u('uEl') };
   };
   const jet = linked(jetProgram);
   const air = linked(airProgram);
@@ -87,15 +89,13 @@ export function createEngine(canvas: Canvas): Engine | null {
     strip(next, 11, 9);
     next += 99;
   }
-  for (const turn of [0, 1]) {
-    for (let i = 0; i <= 6; i++)
-      for (const e of [-1, 1]) {
-        const w = 0.36 * (1 - 0.55 * (i / 6)) * e;
-        still.push(turn ? 0 : w, -6.7 - (i / 6) * 2.6, turn ? w : 0, e, 1 - i / 6, 2);
-      }
-    strip(next, 7, 2);
-    next += 14;
-  }
+  // Plume and glow face the camera; the shader places them at the nozzle
+  for (let i = 0; i <= 8; i++) for (const e of [-1, 1]) still.push(e, i / 8, 0, e, 1 - i / 8, 2);
+  strip(next, 9, 2);
+  next += 18;
+  for (const x of [-1, 1]) for (const y of [-1, 1]) still.push(x, y, 0, x, y, 3);
+  strip(next, 2, 2);
+
   const airVao = gl.createVertexArray();
   gl.bindVertexArray(airVao);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -105,7 +105,15 @@ export function createEngine(canvas: Canvas): Engine | null {
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(airIndex), gl.STATIC_DRAW);
   attributes(6, [3, 3]);
 
+  // Smooth noise baked once: far cheaper per pixel than computing it, and mipmapped so it never shimmers
+  const grain = new Uint8Array(64 * 64);
+  for (let i = 0, h = 7; i < grain.length; i++) grain[i] = (h = (h * 16807) % 2147483647) >> 8;
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 64, 64, 0, gl.RED, gl.UNSIGNED_BYTE, grain);
+  gl.generateMipmap(gl.TEXTURE_2D);
+
   gl.enable(gl.DEPTH_TEST);
+  gl.cullFace(gl.BACK);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   gl.clearColor(0, 0, 0, 0);
 
@@ -113,26 +121,26 @@ export function createEngine(canvas: Canvas): Engine | null {
   let path = route(1, 1), halfW = 1, halfH = 1, cssW = 1, cssH = 1, ratio = 1, quality = 1;
 
   const fit = () => {
-    const k = Math.min(ratio, 1.75, Math.sqrt(MAX_PIXELS / (cssW * cssH))) * quality;
+    const k = Math.min(ratio, 1.6, Math.sqrt(MAX_PIXELS / (cssW * cssH))) * quality;
     canvas.width = Math.max(1, Math.round(cssW * k));
     canvas.height = Math.max(1, Math.round(cssH * k));
     gl.viewport(0, 0, canvas.width, canvas.height);
   };
 
+  const last = new Float64Array(4);
   const ribbons = (ms: number) => {
-    for (let tip = 0; tip < 2; tip++) {
-      const sx = tip ? -TIP[0] : TIP[0];
-      let o = tip * TRAIL * 12, px = 0, py = 0;
-      for (let i = 0; i < TRAIL; i++) {
-        const age = i / (TRAIL - 1);
-        pose(ms - age * TRAIL_MS, path, past);
-        const r = past.r;
-        const x = past.p[0] + r[0] * sx + r[3] * TIP[1] + r[6] * TIP[2];
-        const y = past.p[1] + r[1] * sx + r[4] * TIP[1] + r[7] * TIP[2];
-        const z = past.p[2] + r[2] * sx + r[5] * TIP[1] + r[8] * TIP[2];
-        const dx = i ? px - x : r[3], dy = i ? py - y : r[4], l = Math.hypot(dx, dy) || 1;
-        const w = 0.035 + age * 0.3;
-        const a = (0.2 + 0.5 * past.g) * (1 - age) ** 1.5;
+    for (let i = 0; i < TRAIL; i++) {
+      const age = i / (TRAIL - 1);
+      pose(ms - age * TRAIL_MS, path, past);
+      const { p, r } = past;
+      const w = 0.03 + age * 0.26, a = 0.55 * past.g * past.g * (1 - age) ** 1.4;
+      for (let tip = 0; tip < 2; tip++) {
+        const sx = tip ? -TIP[0] : TIP[0];
+        const x = p[0] + r[0] * sx + r[3] * TIP[1] + r[6] * TIP[2];
+        const y = p[1] + r[1] * sx + r[4] * TIP[1] + r[7] * TIP[2];
+        const z = p[2] + r[2] * sx + r[5] * TIP[1] + r[8] * TIP[2];
+        const dx = i ? last[tip * 2] - x : r[3], dy = i ? last[tip * 2 + 1] - y : r[4], l = Math.hypot(dx, dy) || 1;
+        let o = (tip * TRAIL + i) * 12;
         for (let e = -1; e < 2; e += 2) {
           trail[o++] = x - (dy / l) * w * e;
           trail[o++] = y + (dx / l) * w * e;
@@ -141,8 +149,8 @@ export function createEngine(canvas: Canvas): Engine | null {
           trail[o++] = a;
           trail[o++] = 0;
         }
-        px = x;
-        py = y;
+        last[tip * 2] = x;
+        last[tip * 2 + 1] = y;
       }
     }
   };
@@ -151,17 +159,20 @@ export function createEngine(canvas: Canvas): Engine | null {
     pose(ms, path, now);
     ribbons(ms);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    const exit = Math.max(0, now.s - 0.62) / 0.38;
+    const up = 0.05 + 0.2 * now.g, away = Math.max(0, now.s - 0.7) / 0.3;
     for (const pass of [jet, air]) {
       gl.useProgram(pass.p);
-      gl.uniform4f(pass.view, halfW, halfH, halfH * 3.4, 1 + 0.16 * exit * exit);
+      gl.uniform4f(pass.view, halfW, halfH, halfH * 3.4, 1 + 0.08 * away * away);
       gl.uniform3fv(pass.pos, now.p);
       gl.uniformMatrix3fv(pass.rot, false, now.r);
-      gl.uniform4f(pass.fx, Math.max(0, now.g - 0.35) * 1.5, 0.35 + 0.65 * Math.min(1, exit * 1.6), ms / 1000, 0);
+      gl.uniform4f(pass.fx, Math.min(1, Math.max(0, now.g - 0.45) * 2.4), now.burn, ms / 1000, 0);
+      gl.uniform2f(pass.el, up - 0.3 * now.roll, up + 0.3 * now.roll);
     }
     gl.useProgram(jet.p);
     gl.bindVertexArray(jetVao);
+    gl.enable(gl.CULL_FACE);
     gl.drawElements(gl.TRIANGLES, index.length, gl.UNSIGNED_SHORT, 0);
+    gl.disable(gl.CULL_FACE);
     gl.useProgram(air.p);
     gl.bindVertexArray(airVao);
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, trail);
@@ -185,21 +196,27 @@ export function createEngine(canvas: Canvas): Engine | null {
     },
     draw,
     ease() {
-      if (quality < 0.5) return;
+      if (quality < 0.45) return;
       quality *= 0.72;
       fit();
     },
     warm() {
       const pixel = new Uint8Array(4);
-      let t = 0;
-      for (let i = 0; i < 2; i++) {
-        t = performance.now();
-        draw(FLIGHT * 0.5);
+      const cost = () => {
+        const t = performance.now();
+        draw(FLIGHT * 0.45);
         gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel); // waits for the GPU
+        return performance.now() - t;
+      };
+      cost(); // the first draw also pays for driver set-up
+      let t = cost();
+      while (t > SMOOTH && quality > 0.5) {
+        quality = Math.max(0.5, quality * Math.max(0.6, Math.sqrt(SMOOTH / t)));
+        fit();
+        t = cost();
       }
-      t = performance.now() - t;
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      return t;
+      return t < TOO_SLOW;
     },
     free() {
       gl.getExtension('WEBGL_lose_context')?.loseContext();
@@ -207,19 +224,10 @@ export function createEngine(canvas: Canvas): Engine | null {
   };
 }
 
-const TOO_SLOW = 60; // ms a frame: software rendering, not worth watching
-
-/**
- * Plays the flight once. `onStart` receives the wall-clock time of the first frame,
- * or -1 when this machine can't draw it smoothly.
- */
+/** Plays the flight once on a warmed engine. `onStart` receives the wall-clock time of the first frame. */
 export function fly(engine: Engine, onStart: (epoch: number) => void) {
-  const raf: (f: (t: number) => void) => number = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (f) => setTimeout(() => f(performance.now()), 16) as unknown as number;
+  const raf: (f: (t: number) => void) => unknown = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (f) => setTimeout(() => f(performance.now()), 16);
   let start = 0, last = 0, slow = 0, stopped = false;
-  if (engine.warm() > TOO_SLOW) {
-    onStart(-1);
-    return () => {};
-  }
   const frame = (t: number) => {
     if (stopped) return;
     if (!start) {
@@ -234,7 +242,7 @@ export function fly(engine: Engine, onStart: (epoch: number) => void) {
     }
     last = t;
     engine.draw(t - start);
-    if (t - start < FLIGHT + 120) raf(frame);
+    if (t - start < FLIGHT + 60) raf(frame);
   };
   raf(frame);
   return () => {

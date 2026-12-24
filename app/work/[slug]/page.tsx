@@ -35,8 +35,8 @@ export default async function CaseStudyPage({ params }: Props) {
 
       <div className="overflow-hidden">
         <FocusIn>
-          <div className="relative aspect-[16/9] lg:aspect-[2/1]">
-            <Image src={card.image} alt={`${project.title} project`} fill priority sizes="(max-width: 1440px) 100vw, 1440px" className="object-cover object-top" />
+          <div className="group relative aspect-[16/9] lg:aspect-[2/1]">
+            <Image src={card.image} alt={`${project.title} project`} fill priority sizes="(max-width: 1440px) 100vw, 1440px" className="tone object-cover object-top" />
           </div>
         </FocusIn>
       </div>
@@ -50,8 +50,8 @@ export default async function CaseStudyPage({ params }: Props) {
       {gallery.length > 0 && (
         <div className={`cells ${gallery.length > 1 ? "md:grid-cols-2" : ""}`}>
           {gallery.map((src, i) => (
-            <div key={src} className={`cell relative ${gallery.length > 1 ? "aspect-[4/3]" : "aspect-[4/3] md:aspect-[2/1]"}`}>
-              <Image src={src} alt={`${project.title}, image ${i + 1}`} fill sizes={gallery.length > 1 ? "(max-width: 767px) 100vw, 50vw" : "100vw"} className="object-contain p-6 sm:p-10 lg:p-14" />
+            <div key={src} className={`cell group relative ${gallery.length > 1 ? "aspect-[4/3]" : "aspect-[4/3] md:aspect-[2/1]"}`}>
+              <Image src={src} alt={`${project.title}, image ${i + 1}`} fill sizes={gallery.length > 1 ? "(max-width: 767px) 100vw, 50vw" : "100vw"} className="tone object-contain p-6 sm:p-10 lg:p-14" />
             </div>
           ))}
         </div>

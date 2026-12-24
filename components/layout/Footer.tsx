@@ -4,6 +4,7 @@ import Link from 'next/link';
 const links = [
   { name: 'Services', href: '/services' },
   { name: 'Work', href: '/work' },
+  { name: 'Contact', href: '/contact' },
 ];
 
 const social = [

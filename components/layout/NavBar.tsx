@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import BookCall from '@/components/site/BookCall';
+import ContactLink from '@/components/site/ContactLink';
 
 const links = [
   { name: 'Services', href: '/services' },
@@ -59,7 +59,7 @@ export default function NavBar() {
                 {l.name}
               </Link>
             ))}
-            <BookCall className="btn my-auto ml-4 mr-10 !min-h-11 !px-5 !py-2 lg:mr-14" />
+            <ContactLink className="btn my-auto ml-4 mr-10 !min-h-11 !px-5 !py-2 lg:mr-14" />
           </nav>
 
           <button
@@ -84,7 +84,7 @@ export default function NavBar() {
                 <Link key={l.href} href={l.href} onClick={close} className="title px-5 py-4 font-heading font-semibold sm:px-8">{l.name}</Link>
               ))}
             </nav>
-            <BookCall className="negative mt-auto px-5 py-5 text-center text-[18px] font-medium" />
+            <ContactLink onClick={close} className="negative mt-auto px-5 py-5 text-center text-[18px] font-medium" />
           </div>
         </div>
       )}

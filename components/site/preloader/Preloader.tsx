@@ -4,11 +4,33 @@ import { useEffect, useRef, useState } from 'react';
 import './preloader.css';
 import { LIFT, REVEAL } from './flight';
 
-const PATIENCE = 1300; // ms to wait for the jet before showing the page without it
+const PATIENCE = 1900; // ms the jet has to get ready, before the page shows without it
+const GRACE = 700; // and at least this long once the page itself is running
 const SWEEP = 'cubic-bezier(0.55, 0.06, 0.3, 1)';
 
+type Jet = { canvas: HTMLCanvasElement; worker: Worker; since: number; early?: number };
+const size = () => ({ w: window.innerWidth, h: window.innerHeight, dpr: window.devicePixelRatio || 1 });
+
+/** Hands a canvas to a worker, which compiles and warms up at once, away from the page. */
+function prepare(): Jet | null {
+  try {
+    const canvas = document.createElement('canvas');
+    const surface = canvas.transferControlToOffscreen();
+    const worker = new Worker(new URL('./worker.ts', import.meta.url));
+    const jet: Jet = { canvas, worker, since: performance.now() };
+    worker.onmessage = ({ data }) => (jet.early = data);
+    worker.onerror = () => (jet.early = 0);
+    worker.postMessage({ canvas: surface, ...size() }, [surface]);
+    return jet;
+  } catch {
+    return null;
+  }
+}
+// Started as the bundle loads, so the jet gets ready while React is still hydrating
+let waiting = typeof window !== 'undefined' && document.documentElement.getAttribute('data-intro') === 'in' ? prepare() : null;
+
 /**
- * Once per session a Tejas rolls through the screen and climbs away, and the page
+ * Once per session a Tejas climbs up through the screen, rolls and burns away, and the page
  * arrives in its wake. The jet is drawn by WebGL in a worker and the reveal is a
  * compositor animation, so neither waits for the page to finish hydrating.
  */
@@ -28,8 +50,9 @@ export default function Preloader() {
     }
     clearTimeout((window as { __intro?: number }).__intro);
 
-    let worker: Worker | null = null;
-    let canvas: HTMLCanvasElement;
+    const jet = waiting || prepare();
+    waiting = null;
+    let canvas = jet?.canvas;
     let stop = () => {};
     let resize = () => {};
     let revealed = false, ended = false;
@@ -62,25 +85,19 @@ export default function Preloader() {
     };
     const started = (epoch: number) => reveal(epoch < 0 ? 0 : REVEAL - (performance.timeOrigin + performance.now() - epoch));
 
-    // The canvas is created here, not in JSX: control of it can only be handed over once
-    const mount = () => {
-      canvas?.remove();
-      canvas = document.createElement('canvas');
-      el.append(canvas);
-    };
-    const box = () => ({ w: el.clientWidth, h: el.clientHeight, dpr: window.devicePixelRatio || 1 });
-
     const onMainThread = async () => {
-      worker?.terminate();
-      worker = null;
+      jet?.worker.terminate();
       try {
         const { createEngine, fly } = await import('./engine');
         if (ended || revealed) return;
-        mount();
+        canvas?.remove(); // control of a canvas can only be handed over once, so this needs a new one
+        canvas = document.createElement('canvas');
+        el.append(canvas);
         const engine = createEngine(canvas);
         if (!engine) return reveal(0);
-        resize = () => { const b = box(); engine.size(b.w, b.h, b.dpr); };
+        resize = () => { const b = size(); engine.size(b.w, b.h, b.dpr); };
         resize();
+        if (!engine.warm()) return reveal(0);
         const halt = fly(engine, started);
         stop = () => { halt(); engine.free(); };
       } catch {
@@ -88,23 +105,23 @@ export default function Preloader() {
       }
     };
 
-    try {
-      mount();
-      const surface = canvas!.transferControlToOffscreen();
-      worker = new Worker(new URL('./worker.ts', import.meta.url));
-      worker.onmessage = ({ data }) => (data ? started(data) : onMainThread());
-      worker.onerror = onMainThread;
-      worker.postMessage({ canvas: surface, ...box() }, [surface]);
-      resize = () => worker?.postMessage(box());
-    } catch {
-      onMainThread();
-    }
+    if (jet) {
+      const reply = (data: number) => (data ? started(data) : onMainThread());
+      el.append(jet.canvas);
+      if (jet.early !== undefined) reply(jet.early);
+      else {
+        jet.worker.onmessage = ({ data }) => reply(data);
+        jet.worker.onerror = onMainThread;
+        resize = () => jet.worker.postMessage(size());
+        jet.worker.postMessage({ go: true });
+      }
+    } else onMainThread();
     later(() => {
       if (revealed) return;
       stop();
-      worker?.terminate();
+      jet?.worker.terminate();
       reveal(0);
-    }, PATIENCE);
+    }, Math.max(GRACE, PATIENCE - (jet ? performance.now() - jet.since : 0)));
 
     const onResize = () => resize();
     window.addEventListener('resize', onResize);
@@ -113,7 +130,7 @@ export default function Preloader() {
     return () => {
       ended = true;
       stop();
-      worker?.terminate();
+      jet?.worker.terminate();
       canvas?.remove();
       timers.forEach(clearTimeout);
       running.forEach((a) => a.cancel());

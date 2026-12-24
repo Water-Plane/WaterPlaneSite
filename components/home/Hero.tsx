@@ -2,7 +2,7 @@ import Link from 'next/link';
 import HeroArt from '@/components/art/HeroArt';
 import { BlurLoad, BlurWords } from '@/components/motion/Blur';
 import { FadeAway } from '@/components/motion/ScrollBlur';
-import BookCall from '@/components/site/BookCall';
+import ContactLink from '@/components/site/ContactLink';
 
 export default function Hero() {
   return (
@@ -16,7 +16,7 @@ export default function Hero() {
                 <p className="lead max-w-[40ch]">We build websites, apps and AI tools for businesses, and support them after launch.</p>
               </BlurLoad>
               <BlurLoad delay={0.6} className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
-                <BookCall />
+                <ContactLink />
                 <Link href="/work" className="more !py-3">See our work</Link>
               </BlurLoad>
             </div>

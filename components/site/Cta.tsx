@@ -1,7 +1,7 @@
 import WaveLine from '@/components/art/WaveLine';
 import { BlurView } from '@/components/motion/Blur';
-import { CONTACT_EMAIL } from '@/lib/content';
-import BookCall from './BookCall';
+import { CONTACT_EMAIL, CONTACT_URL } from '@/lib/content';
+import ContactLink from './ContactLink';
 
 export default function Cta() {
   return (
@@ -11,8 +11,8 @@ export default function Cta() {
         <div className="min-w-0">
           <p className="lead max-w-[40ch]">Email us for pricing or project details. We&rsquo;ll reply with a clear scope and timeline.</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
-            <BookCall />
-            <BookCall className="more max-w-full select-text !py-3 [overflow-wrap:anywhere]">{CONTACT_EMAIL}</BookCall>
+            <ContactLink />
+            <a href={CONTACT_URL} className="more max-w-full select-text !py-3 [overflow-wrap:anywhere]">{CONTACT_EMAIL}</a>
           </div>
         </div>
       </BlurView>
