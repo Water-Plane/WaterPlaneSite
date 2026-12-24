@@ -21,11 +21,11 @@ export const metadata: Metadata = {
     default: 'WaterPlane | IT Services and Software Development',
     template: '%s | WaterPlane',
   },
-  description: "IT services company in Lucknow, India. We build websites, web apps, AI tools and automation for businesses.",
+  description: "IT services company in Lucknow, India. We build websites, apps and AI tools, and handle marketing and content for businesses.",
   keywords: ["WaterPlane", "IT services Lucknow", "Web development", "AI automation", "Software development"],
   openGraph: {
     title: 'WaterPlane | IT Services and Software Development',
-    description: "IT services company in Lucknow, India. We build websites, web apps, AI tools and automation for businesses.",
+    description: "IT services company in Lucknow, India. We build websites, apps and AI tools, and handle marketing and content for businesses.",
     url: 'https://waterplane.in',
     siteName: 'WaterPlane',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],

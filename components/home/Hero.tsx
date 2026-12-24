@@ -13,7 +13,7 @@ export default function Hero() {
             <BlurWords text="Software that grows your business." className="display max-w-[14ch]" />
             <div>
               <BlurLoad delay={0.45}>
-                <p className="lead max-w-[40ch]">We build websites, apps and AI tools for businesses, and support them after launch.</p>
+                <p className="lead max-w-[40ch]">We build websites, apps and AI tools, and handle marketing and content for your business.</p>
               </BlurLoad>
               <BlurLoad delay={0.6} className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
                 <ContactLink />
