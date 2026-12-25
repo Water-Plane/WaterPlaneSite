@@ -10,7 +10,7 @@ import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
   title: 'Software, AI, Marketing and Content Services',
-  description: 'Our services: website and app development, custom CRM and ERP software, AI chatbots, social media marketing, video editing and design, for clients worldwide.',
+  description: 'Website, Android and iPhone app development, custom CRM and ERP software, AI chatbots, social media marketing, video and design, for clients worldwide.',
   path: '/services',
 });
 

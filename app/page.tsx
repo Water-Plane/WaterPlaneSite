@@ -9,7 +9,7 @@ import JsonLd from "@/components/site/JsonLd";
 import { CASE_STUDIES, getTestimonials } from "@/lib/data";
 import { pageMeta, siteGraph } from "@/lib/seo";
 
-const description = "WaterPlane builds websites, apps, custom CRM software and AI chatbots, and handles marketing and content, for businesses worldwide. Based in Lucknow, India.";
+const description = "WaterPlane builds websites, Android and iPhone apps, custom CRM software and AI chatbots, and handles marketing and content. Based in Lucknow, India.";
 
 export const metadata = pageMeta({ title: "WaterPlane | App, Website and CRM Development Company", description, path: "/" });
 

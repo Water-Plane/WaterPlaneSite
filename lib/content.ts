@@ -6,7 +6,7 @@ export const SERVICES = [
     title: 'Web solutions.',
     tagline: 'Development and design for websites and apps.',
     items: [
-      { name: 'Full stack app and web development', text: 'End-to-end development, covering both the front end and back end of websites and apps.' },
+      { name: 'Full stack app and web development', text: 'End-to-end development, covering both the front end and back end of websites, web apps, and Android and iPhone apps.' },
       { name: 'Graphic and web design', text: 'Website layouts, UI/UX and visuals for web projects.' },
       { name: 'Frontend design', text: 'The visible parts of a website that users interact with.' },
       { name: 'CMS, blog and SEO', text: 'Content platforms like WordPress, set up and optimised for search engines.' },

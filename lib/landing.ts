@@ -124,10 +124,10 @@ export const LANDING: Landing[] = [
     slug: 'app-development',
     service: 'web',
     name: 'App development',
-    title: 'App Development for Startups and Businesses',
-    description: 'App development from Lucknow, India, for clients worldwide: web apps, customer portals, dashboards and startup prototypes, from first idea to launch.',
-    heading: 'App development for startups and businesses.',
-    lead: 'We design and build web apps, customer portals, dashboards and first versions of new products.',
+    title: 'Android, iPhone and Web App Development',
+    description: 'Android, iPhone and web app development for startups and businesses worldwide, from Lucknow, India. Mobile apps, portals and prototypes, idea to launch.',
+    heading: 'Android, iPhone and web app development.',
+    lead: 'We design and build mobile apps, web apps and customer portals for startups and businesses, from the first version to launch and support.',
     problems: {
       title: 'When you need an app',
       items: [
@@ -140,28 +140,33 @@ export const LANDING: Landing[] = [
     builds: {
       title: 'What we build',
       items: [
+        { name: 'Android apps', text: 'Apps for Android phones, designed for the screens your customers use.' },
+        { name: 'iPhone apps', text: 'iOS apps that follow the way iPhone users expect things to work.' },
+        { name: 'Web apps', text: 'Apps that open in the browser on any phone or computer.' },
         { name: 'Prototypes and first versions', text: 'The core feature working, so you can test it with real people.' },
         { name: 'Customer portals', text: 'Logins where customers see their orders, bookings or documents.' },
-        { name: 'Dashboards', text: 'Live numbers from your sheets and systems in one place.' },
-        { name: 'Admin panels', text: 'Simple screens for your team to manage content, users and orders.' },
+        { name: 'Dashboards and admin panels', text: 'Live numbers, content, users and orders, managed by your team.' },
         { name: 'APIs', text: 'Connections between your app, payments and the other tools you use.' },
         { name: 'Interface design', text: 'Clear screens that people understand the first time.' },
+        { name: 'Support after launch', text: 'Fixes, updates and improvements once people are using it.' },
       ],
     },
     fit: {
       title: 'Web app or mobile app?',
       text: [
         'A web app opens in the browser on any phone or computer. There is one version to build and update, and nothing for people to install. For portals, dashboards and internal tools, it is usually the right place to start.',
-        'A mobile app is worth the extra work when you need the phone itself: working in the background, sensors, or full use without internet. Tell us what the app has to do, and we’ll say which one fits.',
+        'An Android or iPhone app is worth the extra work when you need the phone itself: notifications, the camera, location, working in the background or use without internet. We build both kinds, so tell us what the app has to do and we’ll say which one fits.',
       ],
     },
     cost: {
       title: 'What affects the cost',
       text: 'We don’t publish prices, because the scope decides them. Email us your idea for a quote. The biggest factors are:',
-      items: ['The number of screens and user types', 'Logins, payments and notifications', 'Links to other software', 'Whether you need a prototype or a full product'],
+      items: ['Android, iPhone, web or a mix of them', 'The number of screens and user types', 'Logins, payments and notifications', 'Links to other software', 'Whether you need a prototype or a full product'],
     },
     work: { title: 'An app from idea to code in a week', slugs: ['pukaar'] },
     faqs: [
+      { q: 'Do you build both Android and iPhone apps?', a: 'Yes, and web apps too. If your budget is limited, we suggest starting with the one most of your customers use and adding the other later.' },
+      { q: 'What do I need to publish an app?', a: 'You need a developer account with Google Play for Android and with Apple for iPhone. Both charge a fee and review apps before they go live, so allow time for that before a launch date.' },
       { q: 'I only have an idea. Is that enough to start?', a: 'Yes. Pukaar came to us with a concept and a pitch one week away, and went into it with a live application. Tell us who the app is for and the one thing it must do.' },
       { q: 'How long does it take to build an app?', a: 'It depends on the scope. Our fastest prototype took seven days because we built only the core feature. A full product with logins, payments and an admin panel takes much longer. We give you a timeline before work starts.' },
       { q: 'Can the app use our existing Excel data?', a: 'Yes. Data can be imported once, or updated regularly if you will keep using the sheets.' },
