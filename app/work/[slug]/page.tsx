@@ -6,7 +6,11 @@ import ReactMarkdown from "react-markdown";
 import Testimonials from "@/components/home/Testimonials";
 import { FocusIn } from "@/components/motion/ScrollBlur";
 import PageIntro from "@/components/site/PageIntro";
+import SectionHead from "@/components/site/SectionHead";
+import ServiceLinks from "@/components/site/ServiceLinks";
 import { ALL_WORK, CASE_STUDIES, getCaseStudy, getTestimonials } from "@/lib/data";
+import { landingsForWork } from "@/lib/landing";
+import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getCaseStudy((await params).slug);
   if (!project) return { title: "Not Found" };
-  return { title: project.title, description: `${project.title}: a ${project.category} project by WaterPlane.` };
+  return pageMeta({ title: project.seoTitle, description: project.summary, path: `/work/${project.slug}`, image: project.heroImage });
 }
 
 export default async function CaseStudyPage({ params }: Props) {
@@ -27,11 +31,12 @@ export default async function CaseStudyPage({ params }: Props) {
   const index = ALL_WORK.findIndex((p) => p.slug === project.slug);
   const card = ALL_WORK[index];
   const next = ALL_WORK[(index + 1) % ALL_WORK.length];
+  const services = landingsForWork(project.slug);
   const gallery = Array.from(new Set(project.galleryImages)).filter((src) => src !== card.image);
 
   return (
     <article>
-      <PageIntro title={project.title} lead={project.category} />
+      <PageIntro title={project.title} lead={project.category} crumbs={[{ name: "Home", href: "/" }, { name: "Work", href: "/work" }, { name: project.title, href: `/work/${project.slug}` }]} />
 
       <div className="overflow-hidden">
         <FocusIn>
@@ -58,6 +63,13 @@ export default async function CaseStudyPage({ params }: Props) {
       )}
 
       <Testimonials quotes={getTestimonials(project)} title="In their words." />
+
+      {services.length > 0 && (
+        <section>
+          <SectionHead title="Services like this." />
+          <ServiceLinks pages={services} className={services.length > 1 ? "md:grid-cols-2" : ""} />
+        </section>
+      )}
 
       <nav aria-label="Projects" className="cells my-14 grid-cols-[auto_1fr] md:my-20">
         <Link href="/work" className="cell flip flex items-center px-5 py-8 text-[16px] font-medium sm:px-8 md:px-10 md:py-10 lg:px-14">All work</Link>

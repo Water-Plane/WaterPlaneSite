@@ -1,15 +1,18 @@
-import type { Metadata } from 'next';
 import ServiceArt from '@/components/art/ServiceArt';
 import Process from '@/components/home/Process';
 import { BlurView } from '@/components/motion/Blur';
 import Cta from '@/components/site/Cta';
 import PageIntro from '@/components/site/PageIntro';
+import ServiceLinks from '@/components/site/ServiceLinks';
 import { SERVICES } from '@/lib/content';
+import { LANDING } from '@/lib/landing';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Services',
-  description: 'Web development and design, automation and AI, social media and business analytics, and content creation from WaterPlane in Lucknow, India.',
-};
+export const metadata = pageMeta({
+  title: 'Software, AI, Marketing and Content Services',
+  description: 'Our services: website and app development, custom CRM and ERP software, AI chatbots, social media marketing, video editing and design, for clients worldwide.',
+  path: '/services',
+});
 
 export default function ServicesPage() {
   return (
@@ -34,6 +37,7 @@ export default function ServicesPage() {
                 </li>
               ))}
             </ul>
+            <ServiceLinks pages={LANDING.filter((l) => l.service === s.id)} className="border-x-0 border-b-0" />
           </div>
         </section>
       ))}

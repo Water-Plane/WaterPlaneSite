@@ -1,6 +1,8 @@
 export const CASE_STUDIES = [
     {
         slug: "72-ai-labs",
+        seoTitle: "72 AI Labs: Brand Identity and Website",
+        summary: "How WaterPlane designed the logo, brand identity and full website for 72 AI Labs, an AI automation company, ahead of its launch date.",
         title: "72 AI Labs",
         category: "AI & Strategy",
         author: "Vansh Dixit",
@@ -48,6 +50,8 @@ The rebrand gave them a legitimate face. It allowed them to expand their presenc
     },
     {
         slug: "parikshit-events",
+        seoTitle: "Parikshit Events: Branding and Social Media Launch",
+        summary: "How WaterPlane named, branded and launched Parikshit Strategic Events, with a logo, Instagram and LinkedIn setup and a 30-day launch plan.",
         title: "Parikshit Events",
         category: "Brand Experience",
         author: "Vansh Dixit",
@@ -102,6 +106,8 @@ The new brand removed the "newbie" friction. By looking corporate from Day 1, th
     },
     {
         slug: "pukaar",
+        seoTitle: "Pukaar: Safety App Prototype Built in 7 Days",
+        summary: "How WaterPlane built a voice-activated women’s safety app prototype in seven days, in time for a funding pitch at IIT Kharagpur.",
         title: "Pukaar",
         category: "Social Impact",
         author: "Harshit Tiwari",
@@ -145,6 +151,8 @@ We went from concept to code in a week.
     },
     {
         slug: "shakti-center",
+        seoTitle: "Shakti Center: Event Visuals and Live Stream",
+        summary: "How WaterPlane ran the venue, screen visuals, photography and YouTube live stream for Shakti Center’s annual event for parents.",
         title: "Shakti Center",
         category: "Wellness",
         author: "Vansh Dixit",
@@ -181,6 +189,8 @@ This project taught us a lot. We learned that event management is less about pla
     },
     {
         slug: "priyanka-studio",
+        seoTitle: "Priyanka Studio: Social Media and Google Profile",
+        summary: "How WaterPlane took over post scheduling, Instagram grid design and Google My Business for a wedding photography studio.",
         title: "Priyanka Studio",
         category: "Visual Arts",
         author: "Vansh Dixit",
@@ -215,6 +225,8 @@ By handing off the digital operations to WaterPlane, Priyanka Studio gained back
     },
     {
         slug: "kunal-edits",
+        seoTitle: "Kunal Edits: Portfolio Website for a Video Editor",
+        summary: "How WaterPlane designed and launched a portfolio website for a Lucknow video editor, and worked with him on event coverage.",
         title: "Kunal Edits",
         category: "Post-Production",
         author: "Vansh Dixit",
@@ -255,6 +267,8 @@ This is how we want to work with freelancers, firm owners, startups, event compa
     },
     {
         slug: "stitch-and-soul",
+        seoTitle: "Stitch & Soul: Ads, Reels and Brand Strategy",
+        summary: "How WaterPlane runs ads, brand audits, reel scripts and final edits for Stitch & Soul, a streetwear startup based in Kolkata.",
         title: "Stitch & Soul",
         category: "Fashion & Branding",
         author: "Vansh Dixit",

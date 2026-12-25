@@ -1,27 +1,16 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
 import { CASE_STUDIES } from '@/lib/data';
+import { LANDING } from '@/lib/landing';
+import { SITE_URL } from '@/lib/site';
 
+/** Addresses only: search engines ignore priority, and a build-time date would be a false lastmod. */
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = 'https://waterplane.in';
-
-    const routes = [
-        '',
-        '/services',
-        '/work',
-        '/contact',
-    ].map((route) => ({
-        url: `${baseUrl}${route}`,
-        lastModified: new Date(),
-        changeFrequency: 'monthly' as const,
-        priority: 1,
-    }));
-
-    const caseStudies = CASE_STUDIES.map((project) => ({
-        url: `${baseUrl}/work/${project.slug}`,
-        lastModified: new Date(),
-        changeFrequency: 'weekly' as const,
-        priority: 0.8,
-    }));
-
-    return [...routes, ...caseStudies];
+  return [
+    '',
+    '/services',
+    ...LANDING.map((l) => `/services/${l.slug}`),
+    '/work',
+    ...CASE_STUDIES.map((c) => `/work/${c.slug}`),
+    '/contact',
+  ].map((path) => ({ url: SITE_URL + path }));
 }

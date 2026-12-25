@@ -1,13 +1,14 @@
-import type { Metadata } from 'next';
 import Cta from '@/components/site/Cta';
 import PageIntro from '@/components/site/PageIntro';
 import WorkCard from '@/components/site/WorkCard';
 import { ALL_WORK } from '@/lib/data';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Work',
-  description: 'Projects WaterPlane has delivered for clients.',
-};
+export const metadata = pageMeta({
+  title: 'Our Work: Websites, Apps and Brands',
+  description: 'Case studies from WaterPlane: a safety app prototype, business websites, brand identities, social media and video work for startups, studios and events.',
+  path: '/work',
+});
 
 export default function WorkPage() {
   return (

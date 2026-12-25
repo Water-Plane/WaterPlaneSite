@@ -2,7 +2,9 @@ import Link from 'next/link';
 import ServiceArt from '@/components/art/ServiceArt';
 import { BlurView } from '@/components/motion/Blur';
 import SectionHead from '@/components/site/SectionHead';
+import ServiceLinks from '@/components/site/ServiceLinks';
 import { SERVICES } from '@/lib/content';
+import { LANDING } from '@/lib/landing';
 
 export default function Services() {
   return (
@@ -19,6 +21,7 @@ export default function Services() {
           </Link>
         ))}
       </div>
+      <ServiceLinks pages={LANDING} className="sm:grid-cols-2 xl:grid-cols-4" />
     </section>
   );
 }
